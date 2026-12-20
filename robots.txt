@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajkthakur.github.io/sitemap.xml
+Sitemap: https://rajthakur.dev/sitemap.xml

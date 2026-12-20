@@ -1,471 +1,839 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raj Thakur - Senior ML Engineer at Amazon AWS</title>
-    
-    <!-- Enhanced SEO Meta Tags -->
-    <meta name="description" content="Raj Thakur, Senior Machine Learning Engineer at AWS Neuron. LLM inference on AWS Trainium: disaggregated serving in vLLM, native torch.compile, and model performance.">
-    <meta name="keywords" content="Raj Thakur, Senior ML Engineer, Amazon AWS, PyTorch optimization, JAX, AWS Trainium, AWS Inferentia, Machine Learning Engineer, Deep Learning, ML Acceleration, System Design, Software Engineer">
-    <meta name="author" content="Raj Thakur">
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
-    <link rel="canonical" href="https://rajthakur.dev">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Raj Thakur - Senior ML Engineer at Amazon AWS">
-    <meta property="og:description" content="Raj Thakur, Senior Machine Learning Engineer at AWS Neuron. LLM inference on AWS Trainium: disaggregated serving in vLLM, native torch.compile, and model performance.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://rajthakur.dev">
-    <meta property="og:site_name" content="Raj Thakur Portfolio">
-    <meta property="og:image" content="https://rajthakur.dev/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Raj Thakur - Senior ML Engineer at Amazon AWS">
-    <meta name="twitter:description" content="Raj Thakur, Senior Machine Learning Engineer at AWS Neuron. LLM inference on AWS Trainium: disaggregated serving in vLLM, native torch.compile, and model performance.">
-    
-    <!-- Social Media Integration -->
-    <meta property="fb:app_id" content="your-facebook-app-id">
-    <meta name="pinterest-rich-pin" content="true">
-    
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Raj Thakur",
-      "jobTitle": "Senior Machine Learning Engineer",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Amazon Web Services"
-      },
-      "url": "https://rajthakur.dev",
-      "sameAs": [
-        "https://www.linkedin.com/in/raj-thakur-39756838",
-        "https://github.com/rajkthakur",
-        "https://medium.com/@rajthakur_78149"
-      ],
-      "knowsAbout": [
-        "LLM Inference",
-        "vLLM",
-        "PyTorch",
-        "torch.compile",
-        "AWS Trainium",
-        "ML Compilers",
-        "Distributed Systems"
-      ],
-      "alumniOf": "Amazon Web Services"
-    }
-    </script>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzYzNjZmMSIvPgo8cGF0aCBkPSJNOCAxMmg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSIxLjUiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE2IiBjeT0iMTAiIHI9IjEuNSIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjIiIGN5PSIxMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
-    <link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzYzNjZmMSIvPgo8cGF0aCBkPSJNOCAxMmg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSIxLjUiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE2IiBjeT0iMTAiIHI9IjEuNSIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjIiIGN5PSIxMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
-    
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iNDAiIGZpbGw9IiM2MzY2ZjEiLz4KPHN2ZyB4PSI0NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI5MCIgdmlld0JveD0iMCAwIDkwIDkwIiBmaWxsPSJub25lIj4KPHN2ZyB4PSIwIiB5PSIwIiB3aWR0aD0iOTAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCA5MCA5MCIgZmlsbD0ibm9uZSI+CjxyZWN0IHg9IjIwIiB5PSIzMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjMwIiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSI0MCIgeT0iMzAiIHdpZHRoPSIxNSIgaGVpZ2h0PSIzMCIgZmlsbD0id2hpdGUiLz4KPHJlY3QgeD0iNjAiIHk9IjMwIiB3aWR0aD0iMTUiIGhlaWdodD0iMzAiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjI3LjUiIGN5PSIyNSIgcj0iNCIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iNDcuNSIgY3k9IjI1IiByPSI0IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSI2Ny41IiBjeT0iMjUiIHI9IjQiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo8L3N2Zz4KPC9zdmc+">
-    <link rel="apple-touch-icon" sizes="152x152" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUyIiBoZWlnaHQ9IjE1MiIgdmlld0JveD0iMCAwIDE1MiAxNTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTIiIGhlaWdodD0iMTUyIiByeD0iMzIiIGZpbGw9IiM2MzY2ZjEiLz4KPHN2ZyB4PSIzOCIgeT0iMzgiIHdpZHRoPSI3NiIgaGVpZ2h0PSI3NiIgdmlld0JveD0iMCAwIDc2IDc2IiBmaWxsPSJub25lIj4KPHJlY3QgeD0iMTciIHk9IjI1IiB3aWR0aD0iMTIiIGhlaWdodD0iMjYiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjMyIiB5PSIyNSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI2IiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSI0NyIgeT0iMjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyNiIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjMiIGN5PSIyMSIgcj0iMyIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIyMSIgcj0iMyIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iNTMiIGN5PSIyMSIgcj0iMyIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cjwvc3ZnPg==">
-    <link rel="apple-touch-icon" sizes="120x120" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjQiIGZpbGw9IiM2MzY2ZjEiLz4KPHN2ZyB4PSIzMCIgeT0iMzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIiBmaWxsPSJub25lIj4KPHJlY3QgeD0iMTMiIHk9IjIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjAiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjI1IiB5PSIyMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIwIiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSIzNyIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMCIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMTgiIGN5PSIxNyIgcj0iMi41IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjE3IiByPSIyLjUiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjQyIiBjeT0iMTciIHI9IjIuNSIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cjwvc3ZnPg==">
-    <meta name="theme-color" content="#6366f1">
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-04XSTQ7NNZ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-04XSTQ7NNZ');
-    </script>
-    
-    <!-- External CSS -->
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="chatbot.css">
-    <link rel="stylesheet" href="analytics.css">
-    
-    <!-- Preload critical resources -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-</head>
-<body data-theme="dark">
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon">🌙</span>
-    </button>
-    
-    <!-- Navigation -->
-    <nav class="nav" role="navigation" aria-label="Main navigation">
-        <a href="#about" class="nav-item">About</a>
-        <a href="#skills" class="nav-item">Skills</a>
-        <a href="#experience" class="nav-item">Experience</a>
-        <a href="/resume.html" class="nav-item">Resume</a>
-        <a href="#blog" class="nav-item">Blog</a>
-        <a href="#contact" class="nav-item">Contact</a>
-    </nav>
-    
-    <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span>Available for collaboration</span>
-                </div>
-                <h1>Raj Thakur - Senior ML Engineer</h1>
-                <p class="hero-subtitle">Senior ML Engineer at Amazon AWS</p>
-                <p class="hero-description">
-                    I build and tune LLM serving on AWS Trainium: disaggregated prefill/decode in vLLM, native torch.compile for Neuron,
-                    and making models like GPT-OSS run faster and more accurately on the chip.
-                </p>
-                <div class="cta-buttons">
-                    <a href="#experience" class="btn btn-primary">
-                        <span>View Experience</span>
-                        <span>→</span>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <span>Get in Touch</span>
-                        <span>💬</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        
-        <!-- About Section -->
-        <section id="about" class="section">
-            <header>
-                <h2>About Raj Thakur - Senior ML Engineer</h2>
-            </header>
-            <div class="card">
-                <p>
-                    I'm a Senior Machine Learning Engineer at AWS Neuron. Eleven years in software, the last four in <strong>AI/ML</strong>, working on LLM inference for AWS Trainium. I designed and built the <strong>disaggregated serving stack for vLLM on Trainium</strong> and started Neuron's move from PyTorch/XLA to <strong>native torch.compile</strong>.
-                </p>
-                <br>
-                <p>
-                    These days most of my time goes into making models run faster and more accurately on Trainium: decode performance for GPT-OSS, multimodal models like Qwen3-VL, and multi-LoRA serving. I presented our out-of-tree vLLM plugin for Trainium at <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294948">PyTorch Conference North America 2026</a>.
-                </p>
-            </div>
-        </section>
-        
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-            <header>
-                <h2>ML Engineering Skills & Technical Expertise</h2>
-            </header>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🧠</div>
-                    <h3>LLM Inference</h3>
-                    <p>vLLM, disaggregated prefill/decode, NIXL, EFA, tensor/data/expert parallelism, MoE, multi-LoRA, Trainium2/3</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">⚡</div>
-                    <h3>Compilers & Runtimes</h3>
-                    <p>torch.compile, Dynamo, AOTAutograd, FX, StableHLO, PJRT, Neuron compiler and runtime, NKI</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">🔬</div>
-                    <h3>Debugging & Performance</h3>
-                    <p>py-spy, gdb, system traces, roofline analysis, A/B benchmarking, accuracy debugging</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">🚀</div>
-                    <h3>Languages & Tools</h3>
-                    <p>Python, C++, Go, Java, Docker, Kubernetes (EKS), Bazel</p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Experience Section -->
-        <section id="experience" class="section">
-            <header>
-                <h2>Professional Experience - Amazon AWS & Tech Companies</h2>
-            </header>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="company-header">
-                            <div class="company-logo">AWS</div>
-                            <div class="company-info">
-                                <h3>Amazon Web Services (AWS)</h3>
-                                <span class="duration">6 yrs 3 mos • Full-time</span>
-                            </div>
-                        </div>
-                        
-                        <div class="role-item">
-                            <h4>Senior Machine Learning Engineer</h4>
-                            <div class="role-meta">
-                                <span class="role-duration">Dec 2022 - Present • Calculating...</span>
-                                <span class="location">Cupertino, California, United States</span>
-                            </div>
-                            <p class="role-description">LLM inference on AWS Trainium: disaggregated serving in vLLM, model performance and bring-up, and native PyTorch for Neuron</p>
-                            <ul class="achievements">
-                                <li>Designed and built disaggregated inference for vLLM on Trainium. Prefill and decode run on separate nodes, the KV cache moves device to device with NIXL over EFA, and a batched runtime transfer API I added doubled KV throughput. It runs multi-node xPyD on EKS, including mixed GPU and Trainium.</li>
-                                <li>Led the work that removed the async gap between decode steps in disaggregated serving. The runtime was rebuilding DMA rings every step because inputs kept landing at new addresses.</li>
-                                <li>Built a multi-agent C++ code-review workflow on Claude Code that catches bugs in the team's runtime changes, including a concurrency race in async KV-offload code.</li>
-                                <li>Brought GPT-OSS-120B decode on native PyTorch to parity with XLA by fixing two compiler inputs, one of them a small all-gather mis-tagged as FSDP.</li>
-                                <li>Slow multi-LoRA was keeping NxDI customers from moving to vLLM Neuron. With the kernel's author, I designed the static-slot decode path for the NKI LoRA kernel, and vLLM Neuron then beat NxDI on multi-LoRA decode latency, which let us deprecate NxDI.</li>
-                                <li>Cleared a GPT-OSS-20B accuracy regression by isolating it to one compiler lowering, and validated the workaround.</li>
-                                <li>Brought up GPT-OSS on native PyTorch for Neuron, fixing integration bugs until BF16 passed GSM8K on Trainium2 and Trainium3. Tracked an out-of-memory failure to missing KV aliases and fixed the index bug that dropped them, bringing accuracy in line with XLA.</li>
-                                <li>Started the native PyTorch project for Neuron inference (torch.compile lowered through torch-mlir instead of PyTorch/XLA). I proposed the native inference stack ahead of PyTorch Conference to put TorchNeuron and its ecosystem on stage there running natively, then wrote the proposal to retire PyTorch/XLA-based torch-neuronx in Neuron 2.32. All 8 required approvers signed off.</li>
-                                <li>Built device-free torch.compile for Neuron. I wrote and merged the compiler API (FX to StableHLO to NEFF) and a compile-only mode, so inference models compile on plain CPU hosts with no Trainium attached.</li>
-                                <li>Got the first vLLM TP8 server running on native PyTorch for Neuron, then dogfooded 6+ state-of-the-art models on it, including GPT-OSS and Qwen3-VL.</li>
-                                <li>Earlier: owned PyTorch upgrades across 10+ Neuron packages, moved the PJRT plugin to JAX 0.7.0, and built an HLO diff tool for compiler regressions.</li>
-                            </ul>
-                            <div class="skills-tags">
-                                <span class="skill-tag">vLLM</span>
-                                <span class="skill-tag">Disaggregated Inference</span>
-                                <span class="skill-tag">torch.compile</span>
-                                <span class="skill-tag">KV Cache</span>
-                                <span class="skill-tag">NKI</span>
-                                <span class="skill-tag">AWS Trainium</span>
-                            </div>
-                        </div>
-                        
-                        <div class="role-item">
-                            <h4>Software Development Engineer II</h4>
-                            <div class="role-meta">
-                                <span class="role-duration">Jun 2020 - Nov 2022 • 2 yrs 6 mos</span>
-                                <span class="location">Bengaluru, Karnataka, India</span>
-                            </div>
-                            <p class="role-description">AWS Billing platform engineering and OpenSearch distributed systems</p>
-                            <ul class="achievements">
-                                <li>Built a Step Functions service that generates and delivers billing documents for thousands of enterprise payers, which drove $300M in free-cash-flow improvements. Also built payer classification and mapping, which contributed to another $100M.</li>
-                                <li>Built a self-healing framework for OpenSearch nodes that cut customer root-cause tickets by 30%.</li>
-                            </ul>
-                            <div class="skills-tags">
-                                <span class="skill-tag">AWS Step Functions</span>
-                                <span class="skill-tag">AWS Lambda</span>
-                                <span class="skill-tag">Redshift</span>
-                                <span class="skill-tag">OpenSearch</span>
-                                <span class="skill-tag">Distributed Systems</span>
-                                <span class="skill-tag">Java</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="company-header">
-                            <div class="company-logo">GRAB</div>
-                            <div class="company-info">
-                                <h3>Grab</h3>
-                                <span class="duration">2 yrs • Full-time</span>
-                            </div>
-                        </div>
-                        
-                        <div class="role-item">
-                            <h4>Senior Software Engineer</h4>
-                            <div class="role-meta">
-                                <span class="role-duration">Jul 2018 - Jun 2020 • 2 yrs</span>
-                                <span class="location">Bengaluru Area, India</span>
-                            </div>
-                            <p class="role-description">Lead Engineer in Settlement Platform for Grab Financial Group</p>
-                            <ul class="achievements">
-                                <li>Rebuilt merchant settlement as an event-driven system on AWS Lambda (60% performance improvement). Designed the post-payment service in Go.</li>
-                            </ul>
-                            <div class="skills-tags">
-                                <span class="skill-tag">Golang</span>
-                                <span class="skill-tag">Fintech</span>
-                                <span class="skill-tag">Payment Systems</span>
-                                <span class="skill-tag">Event-Driven Architecture</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="company-header">
-                            <div class="company-logo">YTR</div>
-                            <div class="company-info">
-                                <h3>Yatra Online Pvt Ltd</h3>
-                                <span class="duration">9 mos • Full-time</span>
-                            </div>
-                        </div>
-
-                        <div class="role-item">
-                            <h4>Software Engineer, Full Stack</h4>
-                            <div class="role-meta">
-                                <span class="role-duration">Nov 2017 - Jul 2018 • 9 mos</span>
-                                <span class="location">Hyderabad, Telangana, India</span>
-                            </div>
-                            <p class="role-description">Full-stack development for corporate travel booking</p>
-                            <ul class="achievements">
-                                <li>Designed a customized Header Service for corporate merchants using Node.js, Java, and Spring, with HAProxy and Nginx routing</li>
-                            </ul>
-                            <div class="skills-tags">
-                                <span class="skill-tag">Node.js</span>
-                                <span class="skill-tag">Java</span>
-                                <span class="skill-tag">Spring</span>
-                                <span class="skill-tag">Nginx</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="company-header">
-                            <div class="company-logo">TCS</div>
-                            <div class="company-info">
-                                <h3>Tata Consultancy Services</h3>
-                                <span class="duration">2 yrs 3 mos • Full-time</span>
-                            </div>
-                        </div>
-                        
-                        <div class="role-item">
-                            <h4>Software Engineer</h4>
-                            <div class="role-meta">
-                                <span class="role-duration">Aug 2015 - Oct 2017 • 2 yrs 3 mos</span>
-                                <span class="location">Hyderabad, Telangana, India</span>
-                            </div>
-                            <p class="role-description">Embedded systems test frameworks and enterprise software solutions</p>
-                            <ul class="achievements">
-                                <li>Developed the TCS-Ericsson JCAT framework for testing Ericsson AXE IO embedded systems</li>
-                                <li>Built an AI-powered web console for test recommendations, recognized with a Star Performer award</li>
-                                <li>Customized the OpenStack console UI for the ATLAS project</li>
-                            </ul>
-                            <div class="skills-tags">
-                                <span class="skill-tag">Java</span>
-                                <span class="skill-tag">OpenStack</span>
-                                <span class="skill-tag">Embedded Systems</span>
-                                <span class="skill-tag">Full-Stack Development</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Blog Section -->
-        <section id="blog" class="section">
-            <h2>Technical Writing</h2>
-            <div class="card blog-intro">
-                <p>
-                    I regularly write about machine learning infrastructure, system design, and emerging AI technologies. 
-                    My articles focus on practical insights from building production ML systems.
-                </p>
-                <div class="cta-buttons blog-buttons">
-                    <a href="https://medium.com/@rajthakur_78149" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        <span>Personal Articles</span>
-                        <span>📝</span>
-                    </a>
-                    <a href="https://medium.com/software-system-design" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                        <span>System Design Publication</span>
-                        <span>🏗️</span>
-                    </a>
-                </div>
-                <p class="blog-note">
-                    Editor of <strong>Software System Design</strong> publication on Medium, featuring in-depth articles on scalable architecture and distributed systems.
-                </p>
-            </div>
-            
-            <div class="blog-grid">
-                <div class="blog-card">
-                    <div class="blog-image">📱</div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <time class="blog-date">Mar 26, 2023</time>
-                            <span class="blog-category">UX Design</span>
-                        </div>
-                        <h3>Split Bill App Design: A Guide to Creating a Seamless Splitwise-like Experience</h3>
-                        <p>Comprehensive guide to designing intuitive bill-splitting applications with focus on user experience.</p>
-                        <a href="https://medium.com/@rajthakur_78149/split-bill-app-design-a-guide-to-creating-a-seamless-splitwise-like-experience-f0a8539d6ccd" target="_blank" rel="noopener noreferrer" class="blog-link">
-                            Read Article →
-                        </a>
-                    </div>
-                </div>
-
-                <div class="blog-card">
-                    <div class="blog-image">🔧</div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <time class="blog-date">Jan 23, 2023</time>
-                            <span class="blog-category">Software Engineering</span>
-                        </div>
-                        <h3>DI Frameworks: Spring, Guice and Dagger</h3>
-                        <p>Comprehensive comparison of dependency injection frameworks for large-scale applications.</p>
-                        <a href="https://medium.com/@rajthakur_78149/di-frameworks-spring-guice-and-dagger-part-923762684ebf" target="_blank" rel="noopener noreferrer" class="blog-link">
-                            Read Article →
-                        </a>
-                    </div>
-                </div>
-
-                <div class="blog-card">
-                    <div class="blog-image">🏗️</div>
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <time class="blog-date">Jan 9, 2023</time>
-                            <span class="blog-category">System Design</span>
-                        </div>
-                        <h3>System Design Interview Primer</h3>
-                        <p>Essential tips and strategies for tackling high-level system design questions in technical interviews.</p>
-                        <a href="https://medium.com/@rajthakur_78149/system-design-interview-primer-eed461765a18" target="_blank" rel="noopener noreferrer" class="blog-link">
-                            Read Article →
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <h2>Let's Connect</h2>
-            <p>Interested in discussing ML innovations, system architecture, or collaboration opportunities?</p>
-            <div class="contact-links">
-                <a href="https://github.com/rajkthakur" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <span>💻</span>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/raj-thakur-39756838" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <span>💼</span>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://medium.com/@rajthakur_78149" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <span>📝</span>
-                    <span>Medium</span>
-                </a>
-                <a href="mailto:rajanand.thakur@gmail.com" class="contact-link">
-                    <span>📧</span>
-                    <span>Email</span>
-                </a>
-            </div>
-            
-            <!-- Social Sharing Buttons -->
-            <div class="social-sharing">
-                <h3>Share This Profile</h3>
-                <div class="share-buttons">
-                    <a href="https://twitter.com/intent/tweet?url=https://rajthakur.dev&text=Check out Raj Thakur - Senior ML Engineer at Amazon specializing in PyTorch and JAX optimization" target="_blank" rel="noopener noreferrer" class="share-btn twitter">
-                        <span>🐦</span>
-                        <span>Twitter</span>
-                    </a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://rajthakur.dev" target="_blank" rel="noopener noreferrer" class="share-btn linkedin">
-                        <span>💼</span>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://rajthakur.dev" target="_blank" rel="noopener noreferrer" class="share-btn facebook">
-                        <span>🔗</span>
-                        <span>Facebook</span>
-                    </a>
-                    <a href="mailto:?subject=Check out Raj Thakur's Portfolio&body=I found this interesting portfolio: https://rajthakur.dev" class="share-btn email">
-                        <span>✉️</span>
-                        <span>Email</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <script src="script.js"></script>
-    <script src="chatbot.js"></script>
-    <script src="analytics.js"></script>
-    <script src="time-updater.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raj Thakur — Senior ML Inference Engineer at AWS | LLM Serving, vLLM &amp; Trainium</title><meta name="description" content="Raj Thakur, Senior ML Inference Engineer at AWS. LLM serving on Trainium: disaggregated prefill/decode in vLLM, FP8 KV-cache transfer over NIXL/EFA, compilers, articles, Model Breakdown Explorer and resume."><link rel="canonical" href="https://rajthakur.dev/"><meta property="og:title" content="Raj Thakur — Senior ML Inference Engineer at AWS | LLM Serving, vLLM &amp; Trainium"><meta property="og:description" content="Raj Thakur, Senior ML Inference Engineer at AWS. LLM serving on Trainium: disaggregated prefill/decode in vLLM, FP8 KV-cache transfer over NIXL/EFA, compilers, articles, Model Breakdown Explorer and resume."><meta property="og:image" content="https://rajthakur.dev/assets/og.png"><style>
+/* ===== v21 consolidated design (one layer; replaces v13+v17+v20 stack) ===== */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#070b14;--panel:rgba(16,28,51,.62);--ink:#eef4fb;--mut:#9db0c8;--cy:#22d3ee;--am:#f5a80b;--bad:#f87171;--ok:#34d399;--line:rgba(147,165,189,.2)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,system-ui,'Segoe UI',Inter,sans-serif;overflow-x:hidden}
+a{color:var(--cy)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.wrap-wide{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:linear-gradient(rgba(7,11,20,.88),rgba(7,11,20,.55));backdrop-filter:blur(8px)}
+header .wrap-wide{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{color:#fff;font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;display:inline-flex;align-items:center;min-height:48px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-weight:650;display:inline-flex;align-items:center;min-height:48px;padding:6px 10px}
+nav a:hover{color:var(--cy)}nav a[aria-current="page"]{color:var(--cy)}
+section{padding:84px 0 6px;scroll-margin-top:64px}
+h2{font-size:clamp(30px,5vw,42px);letter-spacing:-.02em;color:#fff;margin:0 0 10px}
+h3{color:#fff}
+.intro{color:var(--mut);font-size:18px;max-width:62ch;margin:0 0 26px}
+.eyebrow{color:var(--cy);letter-spacing:.2em;text-transform:uppercase;font-size:12.5px;font-weight:800;margin:0 0 12px}
+/* hero */
+.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:118px 0 0}
+#kvhome{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,20,.82),rgba(7,11,20,.35) 62%,rgba(7,11,20,.1));pointer-events:none}
+.scene::after{content:"";position:absolute;inset:auto 0 0 0;height:30vh;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.scene-in{position:relative;z-index:2;width:100%;will-change:transform}
+.scene .kick{color:var(--cy);letter-spacing:.22em;text-transform:uppercase;font-size:13px;font-weight:750;margin:0 0 16px}
+.scene h1{font-size:clamp(54px,12vw,116px);line-height:.98;letter-spacing:-.035em;color:#fff;margin:0}
+.scene .role{font-size:clamp(20px,4vw,28px);color:var(--cy);font-weight:650;margin:20px 0 6px}
+.scene .subrole{color:var(--mut);font-weight:650;margin:0 0 14px}
+.scene .one{font-size:clamp(17px,3.2vw,21px);color:#d5e1f0;max-width:56ch;margin:0}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.actions a{display:inline-flex;align-items:center;min-height:56px;padding:14px 28px;border-radius:999px;font-weight:750;text-decoration:none;font-size:17px;transition:transform .25s ease,box-shadow .25s ease}
+.actions a:hover{transform:translateY(-2px)}
+.actions .go{background:var(--cy);color:#04222c;box-shadow:0 14px 44px rgba(34,211,238,.35)}
+.actions .ghost{border:1.5px solid rgba(238,244,251,.4);color:var(--ink);background:rgba(7,11,20,.35)}
+.proof{position:relative;z-index:2;width:100%;margin-top:auto;padding-top:56px}
+.proof-in{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);padding:22px 0 30px}
+.proof b{display:block;font-size:clamp(20px,3.4vw,30px);color:#fff;letter-spacing:-.01em}
+.proof span{color:var(--mut);font-size:14.5px;line-height:1.45;display:block;margin-top:2px}
+/* generic rows / cards */
+.mech{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:220px 1fr;gap:10px 34px}
+.mech h3{margin:0;font-size:20px}.mech p{margin:0;color:#c7d3e6}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.work h3{margin:0 0 12px;font-size:20px;line-height:1.3}
+.work p{color:#c7d3e6;margin:0 0 12px;font-size:16px}
+.work .lab{color:var(--cy);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.work .num{font-size:26px;font-weight:800;color:#fff}
+.job{border-top:1px solid var(--line);padding:8px 0}
+.job summary{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;min-height:56px;cursor:pointer;list-style:none;padding:10px 0}
+.job summary::-webkit-details-marker{display:none}
+.job summary h3{margin:0;font-size:20px}
+.job .when{color:var(--mut);font-size:15px;white-space:nowrap}
+.job .sum{color:#c7d3e6;margin:0 0 14px;max-width:72ch}
+.job ul{margin:0 0 18px;padding-left:22px;color:#c7d3e6}
+.job li{margin:6px 0}
+.more{color:var(--cy);font-weight:700;font-size:14.5px}
+.skill{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:220px 1fr;gap:8px 34px}
+.skill h3{margin:0;font-size:18px}.skill p{margin:0;color:#c7d3e6}
+.art{border-top:1px solid var(--line);padding:26px 0}
+.art .meta{color:var(--mut);font-size:14.5px;margin:0 0 6px}
+.art h3{margin:0 0 8px;font-size:23px;line-height:1.3}
+.art h3 button{background:none;border:0;padding:0;text-align:left;color:#fff;font-size:inherit;font-weight:750;min-height:48px}
+.art h3 button:hover{color:var(--cy)}
+.art p{color:#c7d3e6;margin:0 0 10px;max-width:72ch}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--mut);font-weight:650}
+.read{background:none;border:0;color:var(--cy);font-weight:750;padding:8px 0;min-height:48px}
+.toolbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin:0 0 18px}
+.toolbox h3{margin:0 0 8px;font-size:22px}
+.toolbox p{color:#c7d3e6}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 24px;margin:18px 0}
+.calcgrid label{display:block;color:var(--mut);font-weight:700;font-size:14.5px}
+.calcgrid select,.calcgrid input[type=number]{width:100%;margin-top:8px;background:#0b1424;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;font:inherit}
+.calcgrid input[type=range]{width:100%;min-height:48px;accent-color:var(--cy)}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:16px 0}
+.calc-out div{background:rgba(7,11,20,.45);border:1px solid var(--line);border-radius:16px;padding:16px}
+.calc-out span{color:var(--mut);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:block}
+.calc-out strong{font-size:24px;color:#fff;display:block;margin-top:6px}
+details.disc{border-top:1px solid var(--line);margin-top:14px}
+details.disc summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:750;color:#fff}
+details.disc p{color:var(--mut);font-size:15.5px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:34px 0 54px;margin-top:70px}
+footer .links{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+footer .links a{display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;border:1.5px solid rgba(238,244,251,.35);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:750}
+footer .links a:hover{border-color:var(--cy);color:var(--cy)}
+dialog{background:#0b1424;color:var(--ink);border:1px solid var(--line);border-radius:22px;max-width:min(760px,94vw);max-height:88svh;padding:28px}
+dialog::backdrop{background:rgba(3,6,12,.72)}
+dialog h2{font-size:30px}dialog a{color:var(--cy)}
+dialog table{font-size:14.5px}
+.dlgclose{float:right;background:none;border:1px solid var(--line);border-radius:999px;min-height:48px;padding:8px 18px;font-weight:750}
+/* explorer */
+.backlink{display:inline-flex;align-items:center;min-height:48px;margin-top:76px;font-weight:700;text-decoration:none;color:var(--mut)}
+.backlink:hover{color:var(--cy)}
+.face{position:relative;padding:4px 0 20px}
+#kvstream{position:absolute;inset:0;width:100%;height:min(70svh,640px);opacity:.45;pointer-events:none;mask-image:linear-gradient(#000 55%,transparent)}
+.face-in{position:relative;z-index:2}
+.face h1{font-size:clamp(40px,8vw,76px);line-height:1.02;letter-spacing:-.03em;color:#fff;margin:6px 0 12px}
+.lede{color:#d5e1f0;font-size:19px;max-width:58ch;margin:0}
+.caveat{border:1px solid rgba(245,168,11,.45);background:rgba(245,168,11,.08);border-radius:16px;padding:14px 18px;color:#f3e2bb;font-size:15.5px;margin:20px 0 4px;max-width:82ch}
+.livebar{color:var(--mut);font-size:14.5px;margin:14px 0 0}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 14px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.mcard{scroll-snap-align:start;flex:0 0 224px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--ink);transition:transform .25s ease,border-color .25s ease;min-height:48px}
+.mcard:hover{transform:translateY(-3px)}
+.mcard.sel{border-color:var(--cy);box-shadow:0 16px 44px rgba(34,211,238,.2)}
+.mcard .rk{display:block;color:var(--am);font-size:12px;font-weight:800;letter-spacing:.14em}
+.mcard .nm{display:block;font-size:19px;font-weight:800;color:#fff;margin:7px 0 5px;line-height:1.2}
+.mcard .arch{display:block;color:#c7d3e6;font-size:13.5px;line-height:1.45;margin:0 0 7px}
+.mcard .aa{color:var(--mut);font-size:13.5px;line-height:1.5}
+#ex-title{font-size:clamp(30px,5.6vw,48px);color:#fff;letter-spacing:-.02em;margin:16px 0 4px}
+#ex-config{color:var(--mut);font-size:15px;line-height:1.6;max-width:96ch}
+#ex-config strong{color:#dbe6f4}
+.scenario{position:sticky;top:66px;z-index:40;background:rgba(10,18,34,.94);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0 14px;backdrop-filter:blur(8px)}
+.scenario .bar{font-weight:750;color:#fff;font-size:16.5px;line-height:1.55}
+.scenario .verdict{color:#d5e1f0;margin:6px 0 0;font-size:16.5px;line-height:1.55}
+.scenario .verdict b{color:#fff}
+.badge{display:inline-block;border:1px solid rgba(34,211,238,.5);color:var(--cy);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;margin-left:8px}
+.badge.warn{border-color:rgba(245,168,11,.6);color:var(--am)}
+.warnlist{border:1px solid rgba(248,113,113,.5);background:rgba(248,113,113,.08);border-radius:16px;padding:12px 18px;color:#fecaca;font-size:15px;margin:0 0 14px}
+.warnlist p{margin:4px 0}
+.ctlpanel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:2px 24px 14px;margin:0 0 8px}
+.ctlpanel>summary{font-size:19px;font-weight:800;color:#fff;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;min-height:60px;cursor:pointer}
+.ctlpanel>summary span{color:var(--mut);font-weight:600;font-size:14.5px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px 28px;padding:14px 0 4px}
+.ctl>span,.ctl>label{color:var(--mut);font-weight:700;font-size:14.5px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.seg button{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.seg button.on{background:var(--cy);color:#04222c;border-color:var(--cy)}
+.ctl input[type=range]{width:100%;min-height:48px;accent-color:var(--cy)}
+.ctl .val{color:var(--cy);font-weight:800}
+.rawctl{border-top:1px solid var(--line);margin-top:12px}
+.rawctl summary{min-height:52px;display:flex;align-items:center;cursor:pointer;color:var(--mut);font-weight:700}
+.rawgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;padding:6px 0 12px}
+.rawgrid label{color:var(--mut);font-size:14px;font-weight:650;display:block}
+.rawgrid select,.rawgrid input{width:100%;margin-top:6px;background:#0b1424;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;min-height:48px;font:inherit}
+.checkrow{display:flex;gap:12px;align-items:center;min-height:52px;color:#d5e1f0;font-weight:650;cursor:pointer}
+.checkrow input{width:24px;height:24px;accent-color:var(--cy);flex:0 0 auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 18px;text-align:center}
+.kpi span{display:block;color:var(--mut);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.kpi strong{display:block;font-size:clamp(26px,4.6vw,40px);color:#fff;letter-spacing:-.02em;margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mut);line-height:1.45;display:block}
+.ring{--p:0;width:104px;height:104px;margin:10px auto 4px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cy) calc(var(--p)*1%),rgba(147,165,189,.18) 0)}
+.ring i{width:82px;height:82px;border-radius:50%;background:#0b1424;display:grid;place-items:center;font-style:normal}
+.ring b{font-size:22px;color:#fff}
+.takeaway{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin:22px 0}
+.takeaway p{margin:0 0 10px;color:#d5e1f0;font-size:17px}
+.takeaway .recon{color:var(--mut);font-size:15px;margin:0}
+.vh{color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:46px 0 14px;font-weight:800}
+.stack{height:26px;border-radius:13px;overflow:hidden;display:flex;gap:3px}
+.blocks{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;perspective:1100px}
+.block{position:relative;border-radius:22px;padding:24px;min-height:168px;background:linear-gradient(155deg,rgba(34,211,238,.13),rgba(16,28,51,.92) 55%);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13);transform:rotateX(3deg);transition:transform .35s ease;will-change:transform}
+.block:hover{transform:rotateX(0) translateY(-5px)}
+.block .bn{font-size:18px;font-weight:800;color:#fff;line-height:1.3}
+.block .bv{color:#c7d3e6;margin-top:10px;font-size:15.5px;line-height:1.6}
+.block .bv b{font-size:28px;color:#fff;letter-spacing:-.02em}
+.block .bf{color:var(--mut);font-size:13.5px;margin-top:8px;line-height:1.5}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:9px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin:14px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:12px 15px;text-align:left;border-top:1px solid var(--line);color:#dbe6f4;white-space:nowrap;vertical-align:top}
+th{color:var(--mut);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;border-top:0}
+td:first-child,th:first-child{position:sticky;left:0;background:#0d1729;white-space:normal;min-width:190px;z-index:1}
+tr.sel td{background:rgba(34,211,238,.1)}
+tr.sel td:first-child{background:#10233c}
+.bar{height:6px;background:rgba(147,165,189,.2);border-radius:3px;margin-top:7px;min-width:130px}
+.bar i{display:block;height:100%;background:var(--cy);border-radius:3px}
+.assume,.formula{color:var(--mut);font-size:14.5px;line-height:1.65}
+.below h3{font-size:clamp(23px,4.2vw,32px);letter-spacing:-.015em;margin:58px 0 8px}
+.stage{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+.stage>span{color:var(--mut);font-size:14px;min-width:110px}
+.cells{display:flex;gap:7px;flex-wrap:wrap}
+.cells i{font-style:normal;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px}
+.arrow{color:var(--mut);font-size:14px;margin:2px 0 2px 126px}
+#ex-roof{width:100%;max-width:720px;height:auto;display:block}
+.method{color:#c7d3e6;max-width:82ch}
+@media(max-width:820px){.cards3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.proof-in{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mech,.skill{grid-template-columns:1fr}nav a{padding:6px 5px;font-size:15px}.brand{font-size:16px}.scene{padding-top:150px}.scenario{top:116px}.backlink{margin-top:118px}.block{min-height:140px}.scenario{top:60px}.arrow{margin-left:0}section{padding-top:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.block,.mcard,.actions a{transition:none}.block{transform:none}}
+</style><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Raj Thakur"><meta name="theme-color" content="#070b14"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Raj Thakur — LLM Inference Engineering" href="https://rajthakur.dev/feed.xml"><meta property="og:type" content="website"><meta property="og:url" content="https://rajthakur.dev/"><meta property="og:site_name" content="Raj Thakur"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="Raj Thakur — ML Inference Engineering"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Raj Thakur — Senior ML Inference Engineer at AWS | LLM Serving, vLLM &amp; Trainium"><meta name="twitter:description" content="Raj Thakur, Senior ML Inference Engineer at AWS. LLM serving on Trainium: disaggregated prefill/decode in vLLM, FP8 KV-cache transfer over NIXL/EFA, compilers, articles, Model Breakdown Explorer and resume."><meta name="twitter:image" content="https://rajthakur.dev/assets/og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://rajthakur.dev/#raj", "name": "Raj Thakur", "url": "https://rajthakur.dev/", "jobTitle": "Senior ML Inference Engineer", "worksFor": {"@type": "Organization", "name": "Amazon Web Services"}, "knowsAbout": ["LLM inference", "vLLM", "AWS Trainium", "KV cache", "disaggregated prefill and decode", "torch.compile", "model parallelism", "MFU", "MBU"]}, {"@type": "WebSite", "@id": "https://rajthakur.dev/#site", "url": "https://rajthakur.dev/", "name": "Raj Thakur \u2014 ML Inference Engineering", "author": {"@id": "https://rajthakur.dev/#raj"}}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-04XSTQ7NNZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-04XSTQ7NNZ");</script></head><body><header><div class="wrap-wide"><a class="brand" href="./">Raj Thakur</a><nav><a data-view="home" href="#about">About</a><a href="#articles">Articles</a><a data-view="explorer" href="explorer/">Explorer</a><a href="https://rajthakur.dev/Raj_Kumar_Thakur_Resume.pdf">Resume</a></nav></div></header>
+<section class="scene" id="top" aria-label="Raj Thakur">
+<canvas id="kvhome" aria-hidden="true"></canvas>
+<div class="scene-in wrap-wide" id="scene-in">
+<p class="kick">LLM serving · custom accelerators</p>
+<h1>Raj Thakur</h1>
+<p class="role">ML Inference Engineer at AWS</p>
+<p class="subrole">Senior Machine Learning Engineer · Neuron team, Cupertino</p>
+<p class="one">I make AI models run faster. My work is LLM serving with vLLM on Trainium — disaggregated prefill/decode, KV cache moving in FP8 memory-to-memory over EFA via NIXL, compilers, and the measurement discipline that tells you where time and bytes actually go.</p>
+<div class="actions"><a class="go" href="explorer/">Model Explorer →</a><a class="ghost" href="#articles">Articles</a><a class="ghost" href="https://rajthakur.dev/Raj_Kumar_Thakur_Resume.pdf">Resume</a></div>
+</div>
+<div class="proof"><div class="wrap-wide"><div class="proof-in">
+<div><b>11 years</b><span>building software; last 4 in AI/ML</span></div>
+<div><b>2× faster</b><span>KV cache transfer, from a batched transfer API I built</span></div>
+<div><b>6+ models</b><span>state-of-the-art models run and tuned on vLLM</span></div>
+<div><b>PyTorch Conf NA 2026</b><span>presented our vLLM plugin for AWS Trainium (poster)</span></div>
+</div></div></div>
+</section>
+<main class="wrap">
+<section id="about">
+<p class="eyebrow">About</p><h2>What I do</h2>
+<p class="intro">I have built software for 11 years, the last 4 in AI/ML. At AWS I design and build LLM serving on Trainium. I write here because serving systems are full of mechanisms that look simple until you measure them — each article shows the mechanism, the numbers, and where it breaks.</p>
+<div class="mech"><h3>Disaggregated serving</h3><p>Splitting prompt-reading (prefill) and answer-writing (decode) across machines in vLLM, so each pool scales independently for its own bottleneck.</p></div>
+<div class="mech"><h3>KV cache movement</h3><p>The prompt memory (KV cache) moves between pools in compact FP8 form rather than BF16, memory-to-memory over EFA via NIXL using RDMA — no host staging, no extra copies through CPU memory.</p></div>
+<div class="mech"><h3>Compilers &amp; runtimes</h3><p>Started Neuron's move to native torch.compile; work across Dynamo, AOTAutograd, FX, StableHLO, PJRT and the Neuron compiler/runtime.</p></div>
+<div class="mech"><h3>Measurement</h3><p>Roofline analysis and physical bounds before conclusions: bytes ÷ bandwidth, attribution checked against what the hardware can actually do.</p></div>
+</section>
+<section id="work">
+<p class="eyebrow">Selected work</p><h2>Problem → built → number</h2>
+<p class="intro">Three threads from the day job. Numbers are from my public materials; unpublished detail stays unpublished.</p>
+<div class="cards3">
+<div class="work"><p class="lab">Problem</p><h3>Disaggregated vLLM on Trainium</h3>
+<p>Prefill and decode interfere in one pool, and the KV handoff between pools sits on the critical path.</p>
+<p class="lab">Built</p><p>vLLM serving on Trainium with separate prefill/decode pools; KV moves in FP8, memory-to-memory over EFA via NIXL, including a batched transfer API.</p>
+<p class="num">2× faster</p><p>KV cache transfer. Presented as our vLLM plugin for Trainium at PyTorch Conference North America 2026.</p></div>
+<div class="work"><p class="lab">Problem</p><h3>torch.compile on Neuron</h3>
+<p>Models need a native PyTorch compile path on Trainium instead of fighting the framework.</p>
+<p class="lab">Built</p><p>Started Neuron's move to native torch.compile — Dynamo/AOTAutograd/FX into the Neuron compiler and runtime.</p>
+<p class="num">Native path</p><p>torch.compile as the front door for Neuron models.</p></div>
+<div class="work"><p class="lab">Problem</p><h3>Model performance &amp; accuracy</h3>
+<p>New state-of-the-art models land constantly; each needs to run fast <em>and</em> stay numerically correct on Trainium.</p>
+<p class="lab">Built</p><p>Run and tune models like GPT-OSS and Qwen3-VL on vLLM; accuracy debugging alongside performance work.</p>
+<p class="num">6+ models</p><p>state-of-the-art models run and tuned on vLLM.</p></div>
+</div>
+</section>
+<section id="experience">
+<p class="eyebrow">Experience</p><h2>Where I have worked</h2>
+<p class="intro">Tap a role for the quantified detail. Full details are in my <a href="https://rajthakur.dev/Raj_Kumar_Thakur_Resume.pdf">resume (PDF)</a>.</p>
+<details class="job" open><summary><h3>Amazon Web Services — Senior Machine Learning Engineer</h3><span class="when">Dec 2022 – Present · Cupertino <span class="more">details</span></span></summary>
+<p class="sum">LLM serving on AWS Trainium chips with vLLM.</p>
+<ul><li>Design and build disaggregated prefill/decode serving in vLLM on Trainium; KV cache moves in FP8, memory-to-memory over EFA via NIXL.</li>
+<li>Batched KV transfer API: <strong>2× faster</strong> KV cache transfer.</li>
+<li>Presented our vLLM plugin for Trainium at <strong>PyTorch Conference North America 2026</strong> (poster).</li>
+<li>Started Neuron's move to native <strong>torch.compile</strong>.</li>
+<li>Run and tune <strong>6+ state-of-the-art models</strong> on vLLM, including GPT-OSS and Qwen3-VL — performance and accuracy.</li></ul></details>
+<details class="job"><summary><h3>Amazon Web Services — Software Development Engineer II</h3><span class="when">Jun 2020 – Nov 2022 · Bengaluru <span class="more">details</span></span></summary>
+<p class="sum">Billing platform and OpenSearch distributed systems.</p>
+<ul><li><strong>$300M</strong> free-cash-flow improvements from billing platform work.</li>
+<li>Self-healing OpenSearch cutting root-cause tickets <strong>30%</strong>.</li></ul></details>
+<details class="job"><summary><h3>Grab — Senior Software Engineer</h3><span class="when">Jul 2018 – Jun 2020 · Bengaluru <span class="more">details</span></span></summary>
+<p class="sum">Lead engineer for the settlement platform at Grab Financial Group.</p>
+<ul><li>Event-driven rebuild of the settlement platform.</li>
+<li><strong>60%</strong> performance improvement.</li></ul></details>
+<details class="job"><summary><h3>Yatra · TCS</h3><span class="when">2015 – 2018 <span class="more">details</span></span></summary>
+<p class="sum">Full-stack development, embedded test frameworks, enterprise systems.</p>
+<ul><li>Full-stack development and enterprise systems.</li>
+<li>Embedded test frameworks.</li></ul></details>
+</section>
+<section id="skills">
+<p class="eyebrow">Skills</p><h2>What I work with</h2>
+<p class="intro">The tools and systems behind the work above.</p>
+<div class="skill"><h3>LLM serving</h3><p>vLLM, disaggregated prefill/decode, NIXL, EFA, tensor/data/expert parallelism, MoE, multi-LoRA, Trainium2/3</p></div>
+<div class="skill"><h3>Compilers &amp; runtimes</h3><p>torch.compile, Dynamo, AOTAutograd, FX, StableHLO, PJRT, Neuron compiler/runtime, NKI</p></div>
+<div class="skill"><h3>Debugging &amp; performance</h3><p>py-spy, gdb, system traces, roofline analysis, A/B benchmarking, accuracy debugging</p></div>
+<div class="skill"><h3>Languages &amp; tools</h3><p>Python, C++, Go, Java, Docker, Kubernetes (EKS), Bazel</p></div>
+</section>
+<span id="blog"></span><section id="articles" data-blog="1">
+<p class="eyebrow">Articles</p><h2>How LLMs run faster, explained</h2>
+<p class="intro">Short technical articles from my day job. Each explains one mechanism: what happens inside the machine, and what it costs. Tap a title to read it here.</p>
+<article class="art"><p class="meta">Dec 18, 2026 · 4 min read</p><h3><button type="button" data-tpl="tpl-prefix-cache-thrashing-all-miss-capacity">Your Prefix Cache Is Borrowed Capacity: Size Serving on the All-Miss Rate</button></h3><p>Why a cache that usually helps can suddenly make every request slow — and how to size serving so it cannot.</p><p class="tags"><span class="tag">KV cache</span><span class="tag">vLLM</span><span class="tag">Performance</span></p><button type="button" class="read" data-tpl="tpl-prefix-cache-thrashing-all-miss-capacity">Read article →</button></article><article class="art"><p class="meta">Dec 17, 2026 · 3 min read</p><h3><button type="button" data-tpl="tpl-disaggregated-prefill-decode-explained">Disaggregated Prefill and Decode, Explained for LLM Serving</button></h3><p>Reading a prompt and writing the answer are two different jobs. Splitting them onto separate machines removes interference.</p><p class="tags"><span class="tag">vLLM</span><span class="tag">KV cache</span><span class="tag">Performance</span></p><button type="button" class="read" data-tpl="tpl-disaggregated-prefill-decode-explained">Read article →</button></article><article class="art"><p class="meta">Dec 17, 2026 · 3 min read</p><h3><button type="button" data-tpl="tpl-kv-cache-transfer-fp8-nixl-efa">Moving the KV Cache: FP8, NIXL, and EFA in Disaggregated vLLM</button></h3><p>How the memory of a prompt moves between machines in FP8, directly memory-to-memory, in my vLLM work on Trainium.</p><p class="tags"><span class="tag">KV cache</span><span class="tag">Trainium</span><span class="tag">vLLM</span></p><button type="button" class="read" data-tpl="tpl-kv-cache-transfer-fp8-nixl-efa">Read article →</button></article><article class="art"><p class="meta">Dec 17, 2026 · 3 min read</p><h3><button type="button" data-tpl="tpl-profiler-attribution-vs-physical-bounds">Your Profiler Is Lying by Omission: Check Attribution Against Physical Bounds</button></h3><p>A profiler can blame the wrong thing. Checking its story against bytes and bandwidth catches the lie.</p><p class="tags"><span class="tag">Performance</span><span class="tag">vLLM</span></p><button type="button" class="read" data-tpl="tpl-profiler-attribution-vs-physical-bounds">Read article →</button></article>
+</section>
+<section id="tools">
+<p class="eyebrow">Tools</p><h2>Check the arithmetic yourself</h2>
+<p class="intro">Two interactive tools. Nothing is simulated with random numbers; every input and formula is shown.</p>
+<div class="toolbox"><h3>Model Breakdown Explorer</h3>
+<p>Inside the top 10 open AI models: every module taken apart — parameters, memory, FLOPs, sharding (TP/PP/DP/EP) across devices, and the MFU/MBU a roofline predicts. Ranked by Artificial Analysis, checked live against HuggingFace configs.</p>
+<div class="actions" style="margin-top:18px"><a class="go" href="explorer/">Explore the models →</a></div></div>
+<div class="toolbox"><h3>KV cache calculator: how much memory does a model need?</h3>
+<p>While chatting, a model keeps a memory of the conversation — the KV cache. Pick a real model shape, move the controls, and check the arithmetic. Generating each token re-reads the model plus every conversation memory, which is why memory speed, not raw maths, limits most chat serving.</p>
+<div class="calcgrid">
+<label>Model preset<select id="kv-preset">
+<option value="8b">Llama 3.1 8B — 32 layers, 8 KV heads, head dim 128</option>
+<option value="70b" selected>Llama 3.1 70B — 80 layers, 8 KV heads, head dim 128</option>
+<option value="405b">Llama 3.1 405B — 126 layers, 8 KV heads, head dim 128</option>
+<option value="custom">Custom — enter your own config below</option></select></label>
+<label>Layers<input type="number" id="kv-layers" min="1" value="80"></label>
+<label>KV heads<input type="number" id="kv-heads" min="1" value="8"></label>
+<label>Head dim<input type="number" id="kv-dim" min="1" value="128"></label>
+<label>KV precision<select id="kv-prec">
+<option value="1">FP8 · 1 byte per value (payload only, scales excluded)</option>
+<option value="2" selected>BF16 · 2 bytes per value</option></select></label>
+<label>Conversation length per user · <span id="kv-v-seq">8K tokens</span>
+<input type="range" id="kv-seq" min="1024" max="131072" step="1024" value="8192"></label>
+<label>Users chatting at once · <span id="kv-v-users">16 users</span>
+<input type="range" id="kv-users" min="1" max="128" step="1" value="16"></label>
+</div>
+<div class="calc-out">
+<div><span>KV cache payload, all users</span><strong id="kv-out-total">—</strong></div>
+<div><span>Per token</span><strong id="kv-out-token">—</strong></div>
+<div><span>Per user</span><strong id="kv-out-user">—</strong></div>
+</div>
+<p class="assume" id="kv-out-formula"></p>
+<details class="disc"><summary>Formula, units and what is excluded</summary>
+<p><strong>What this is:</strong> the KV tensor payload only — 2 (key + value) × layers × KV heads × head dim × bytes per value × tokens × users. GiB = 2³⁰ bytes (how device memory is usually counted); GB = 10⁹ bytes shown alongside.</p>
+<p><strong>What is excluded:</strong> FP8 scale factors (per-token/per-head scales add overhead on top of the 1 byte/value), block/page metadata and internal fragmentation from paged allocation, model weights, activations, and runtime/workspace memory. Real device memory will be higher. Preset configs are the published Llama 3.1 shapes; editing layers/KV heads/head dim switches to Custom. Sliding-window, MLA-latent and sparse-attention models store less than this full-attention formula — see the Explorer for those.</p>
+</details></div>
+</section>
+<section id="talks">
+<p class="eyebrow">Talks</p><h2>Speaking</h2>
+<div class="mech"><h3>PyTorch Conference North America 2026</h3><p>Poster: our vLLM plugin for AWS Trainium — disaggregated serving and KV cache movement on Trainium.</p></div>
+</section>
+<footer id="contact">
+<h2>Talk to me</h2>
+<p>Hiring for ML inference roles, or want to collaborate on LLM serving, compilers, or accelerator performance? LinkedIn is the fastest way to reach me.</p>
+<div class="links"><a href="https://www.linkedin.com/in/raj-thakur-39756838">LinkedIn</a><a href="https://github.com/rajkthakur">GitHub</a><a href="https://rajthakur.dev/Raj_Kumar_Thakur_Resume.pdf">Resume (PDF)</a></div>
+<p>© Raj Thakur. Articles and tools on this page are my own notes.</p>
+</footer>
+</main>
+<dialog id="reader" aria-label="Article"><button type="button" class="dlgclose" id="dlgclose">✕ Close</button><div id="dlgbody"></div></dialog>
+<template id="tpl-prefix-cache-thrashing-all-miss-capacity"><article><div class="meta">2026-12-18 · 6 min read · by <a href="#top">Raj Thakur</a></div><h1>Your Prefix Cache Is Borrowed Capacity: Size Serving on the All-Miss Rate</h1><p class="lede">Prefix-cache thrashing in multi-turn agent serving: why hit rate is state, not a constant, why admission control is part of cache policy, and why load-aware routing can export the collapse.</p>
+<p><strong>Short answer:</strong> your prefix cache does not raise your serving capacity. It lends you capacity you repay the moment hits disappear. Size and alert on the all-miss rate, not the cache-warm throughput.</p>
+<p>That is the uncomfortable reading of a December 17 paper, “Prefix-Cache Thrashing” (arXiv:2612.29390). The setting is multi-turn agents: every turn resends a growing context, and the system stays economical only because cached KV lets it skip redundant prefill — the same prefill cost <a href="#articles" data-open="tpl-disaggregated-prefill-decode-explained" data-open="disaggregated-prefill-decode-explained">disaggregated serving</a> tries to isolate. The authors’ central point is that above an engine’s cache-disabled, all-miss throughput, steady service works only while hit rates stay high — and hit rate is exactly what a surge destroys.</p>
+<p>On SGLang and vLLM under FCFS scheduling above that rate, the authors report that a one-minute surge of 200 sessions triggered persistent thrashing, almost devoid of hits to run end, in 30/30 initial 7B/8B runs. Median session latency multiplied by at least 20.8–35.4x where reached; uncached prefill tokens by 9.5–25.9x. Those figures are paper-reported, not independently verified, but the mechanism underneath them is worth internalising regardless of the exact multipliers.</p>
+<div class="residency" role="img" aria-label="Two-panel residency diagram. Left: sessions' prefixes stay resident in the KV pool between turns, so follow-up turns hit the cache. Right: a surge admits more sessions than the pool holds, prefixes are evicted before their owners return, and every follow-up becomes a full prefill.">
+<div class="panel"><h3>Resident: hits</h3><div class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div><p>Prefixes stay in the KV pool between turns. Follow-ups skip redundant prefill.</p></div>
+<div class="panel thrash"><h3>Thrashing: all-miss</h3><div class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div><p>Surge evicts prefixes before owners return. Every follow-up pays full-context prefill.</p></div></div>
+<h2>Hit rate is state, not a constant</h2>
+<p>Most capacity models treat hit rate as a property of the workload — a number you measure once and plug in. Thrashing shows it is a property of the system’s current state.</p>
+<p>A surge admits more sessions than the KV pool can hold resident between turns. Prefixes are evicted before their owners return, so follow-up turns become full-context prefills. That extra prefill lengthens queues, which delays the next return, which makes the next eviction more likely. The engine is slow not just because demand rose, but because each request now costs the all-miss price. The feedback loop, not the surge itself, is the outage.</p>
+<h2>Admission control is part of cache policy</h2>
+<p>In the authors’ FCFS/LRU queueing model, the stability threshold equals all-miss capacity regardless of how cheap a hit is: below it, follow-ups hit; above it, hits cease and queues grow linearly. Their measured SGLang recovery boundary sat at about 1.0055x the all-miss rate.</p>
+<p>The practical consequence: bounding concurrent sessions prevented thrashing in 30/30 runs via lossless queuing, and a pausing cap applied mid-overload restored hits. Queuing a session outside the engine is cheaper than admitting it and destroying everyone else’s residency. Admission control is usually filed under scheduling; this result says it belongs in the cache design review too.</p>
+<h2>Routing load away can export the collapse</h2>
+<p>Across four A100 replicas, the authors report load-aware escape routing cascaded a 400-session surge to all four in 3/3 runs, with 13.7x median latency versus per-replica caps that kept hits cluster-wide. The least-loaded replica may just be the next cache you thrash. A router that sees queue length but not residency will happily spread the failure evenly.</p>
+<h2>What to measure</h2>
+<p>Size and alert on three numbers together, not queue length alone:</p>
+<ol><li><strong>All-miss rate</strong> — what the engine sustains with the cache disabled. This is your real capacity ceiling.</li>
+<li><strong>Uncached prefill tokens</strong> — the first signal that residency is being lost.</li>
+<li><strong>Hit rate, as a state variable</strong> — watched for collapse, not averaged into a planning constant.</li></ol>
+<div class="callout"><strong>When NOT to use this:</strong> if your workload is single-turn with little prefix reuse, all-miss sizing is simply your sizing — there is no borrowed capacity to repay. The thrashing risk appears when multi-turn residency is load-bearing.</div>
+<p>The question to take back to your own stack: do you know your engine’s all-miss capacity, or only its cache-warm throughput? Residency is also why <a href="#articles" data-open="tpl-kv-cache-transfer-fp8-nixl-efa" data-open="kv-cache-transfer-fp8-nixl-efa">moving the KV cache</a> cheaply matters: state you cannot keep or move becomes prefill you pay for again.</p>
+<h2>Source</h2><p>Valse, Samani &amp; Jannesari, “Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving,” arXiv:2612.29390 (Dec 17, 2026). All benchmark figures above are paper-reported, not independently verified.</p>
+<p><a class="pill" href="#articles">kv-cache</a><a class="pill" href="#articles">vllm</a><a class="pill" href="#articles">performance</a></p></article></template>
+<template id="tpl-disaggregated-prefill-decode-explained"><article><div class="meta">2026-12-17 · 7 min read · by <a href="#top">Raj Thakur</a></div><h1>Disaggregated Prefill and Decode, Explained for LLM Serving</h1><p class="lede">Why LLM serving splits prefill from decode, what moves between them, and the latency, throughput, and scaling trade-offs that decide whether disaggregation helps.</p><p><strong>Short answer:</strong> prefill and decode want different machines at different moments. Prefill reads the whole prompt and is usually compute-heavy; decode emits one token at a time and is usually memory-bandwidth and latency sensitive. Disaggregation runs them in separate pools so each can be scaled, scheduled, and tuned for its own bottleneck. The price is moving the KV cache between pools and coordinating two systems instead of one.</p>
+<div class="diagram">Prompt → Prefill pool → KV cache transfer → Decode pool → tokens
+           compute-heavy      network/memory       latency-sensitive</div>
+<h2>What prefill and decode actually do</h2><p>During prefill, the model processes every prompt token and builds key/value state for each layer. Long prompts create large matrix multiplications, so arithmetic throughput matters. During decode, each step processes the newest token while attending over cached state. The matrices shrink, but weights and KV state still have to move through memory, so bandwidth, batching, and step latency dominate.</p>
+<table><tr><th>Phase</th><th>Main pressure</th><th>What hurts users</th><th>Scaling lever</th></tr><tr><td>Prefill</td><td>Compute, prompt length</td><td>Time to first token</td><td>More/faster prefill capacity, chunking</td></tr><tr><td>Decode</td><td>Memory bandwidth, batch shape</td><td>Inter-token latency</td><td>More decode replicas, larger efficient batches</td></tr></table>
+<h2>Why colocating them creates interference</h2><p>In one pool, a long prompt can occupy compute while many decode requests wait for their next token. Schedulers mitigate this with chunked prefill and priorities, but the underlying resource conflict remains: the same device is asked to optimize throughput for prompt processing and latency for token generation at once.</p>
+<h2>What disaggregation buys</h2><ul><li><strong>Independent scaling:</strong> add prefill capacity when prompts grow; add decode capacity when concurrent generations grow.</li><li><strong>Specialization:</strong> parallelism, batching, and kernel choices can differ by phase.</li><li><strong>Isolation:</strong> prompt bursts are less able to stall token streaming.</li></ul>
+<h2>What it costs</h2><p>The KV cache produced by prefill must reach decode quickly and correctly. Transfer time, serialization, memory copies, failure handling, and pool imbalance can erase the gain. Disaggregation is therefore not “always faster”; it is a bet that specialization and isolation beat handoff cost for your prompt/output mix.</p>
+<div class="callout"><strong>Decision rule:</strong> measure time to first token, inter-token latency, prompt/output length distribution, and pool utilization separately. If one phase saturates while the other idles, disaggregation has something to fix. If both are balanced and handoff would dominate, keep it simple.</div>
+<h2>Related</h2><p>Next, the handoff itself: <a href="#articles" data-open="tpl-kv-cache-transfer-fp8-nixl-efa" data-open="kv-cache-transfer-fp8-nixl-efa">moving the KV cache with FP8, NIXL, and EFA</a>. For bottleneck diagnosis, see <a href="#articles" data-open="tpl-profiler-attribution-vs-physical-bounds" data-open="profiler-attribution-vs-physical-bounds">profiler attribution vs physical bounds</a>.</p><p><a class="pill" href="#articles">vllm</a><a class="pill" href="#articles">kv-cache</a><a class="pill" href="#articles">performance</a></p></article></template>
+<template id="tpl-kv-cache-transfer-fp8-nixl-efa"><article><div class="meta">2026-12-17 · 7 min read · by <a href="#top">Raj Thakur</a></div><h1>Moving the KV Cache: FP8, NIXL, and EFA in Disaggregated vLLM</h1><p class="lede">How prefill-produced KV cache moves to decode in Raj Thakur’s public vLLM-on-Trainium design: FP8 payloads, memory-to-memory transfer over EFA via NIXL, and independent pool scaling.</p><p><strong>Short answer:</strong> in the public vLLM-on-Trainium design I presented, prefill-produced KV cache moves in FP8 rather than BF16, memory-to-memory over EFA via NIXL using RDMA, with no host staging and no extra copies through CPU memory. Prefill and decode pools scale independently.</p>
+<div class="diagram">Prefill device memory
+  KV cache (FP8 payload)
+        │  NIXL / RDMA over EFA
+        ▼
+Decode device memory
+(no host staging, no CPU-memory copy)</div>
+<h2>Why KV transfer is on the critical path</h2><p>Decode cannot generate correctly until it can attend over the prompt state. Every byte and copy in the handoff therefore sits between prefill completion and useful decode work. A transfer design has to answer three questions: how many bytes, over what path, and through how many staging buffers?</p>
+<h2>FP8 halves the payload versus BF16</h2><p>BF16 uses two bytes per element; FP8 uses one. For the same number of KV elements, the transferred payload is half the size before metadata or alignment. That does not automatically make end-to-end serving twice as fast: conversion, layout, network efficiency, and decode-side use all matter. It does reduce the bytes that must cross the interconnect, which is the scarce resource in the handoff.</p>
+<table><tr><th>Choice</th><th>Bytes/element</th><th>Main benefit</th><th>Main risk to validate</th></tr><tr><td>BF16 KV</td><td>2</td><td>Reference numerics</td><td>More transfer and memory pressure</td></tr><tr><td>FP8 KV</td><td>1</td><td>Half payload</td><td>Accuracy and scale handling</td></tr></table>
+<h2>Memory-to-memory over EFA via NIXL</h2><p>The important architectural point is the path: device memory to device memory over EFA via NIXL/RDMA, rather than staging through host CPU memory. Each staging copy adds bandwidth consumption, synchronization, and another place for queues to form. Removing copies is often worth more than micro-optimizing a copy that should not exist.</p>
+<h2>Independent pools change capacity planning</h2><p>Because prefill and decode scale independently, capacity follows workload shape. Long-prompt traffic can add prefill; many concurrent streams can add decode. The transfer fabric then has to be sized as a first-class resource, not treated as free glue.</p>
+<div class="callout"><strong>What to measure:</strong> KV bytes per request, achieved transfer bandwidth, handoff latency distribution, conversion cost, accuracy delta, and pool queueing. Report time to first token and inter-token latency separately; a single average hides the trade-off.</div>
+<h2>Scope note</h2><p>This article describes only mechanisms from my public poster/materials. It does not describe unpublished work.</p>
+<h2>Related</h2><p>Start with <a href="#articles" data-open="tpl-disaggregated-prefill-decode-explained" data-open="disaggregated-prefill-decode-explained">why prefill and decode are split</a>, then use <a href="#articles" data-open="tpl-profiler-attribution-vs-physical-bounds" data-open="profiler-attribution-vs-physical-bounds">physical bounds</a> before blaming the interconnect.</p><p><a class="pill" href="#articles">kv-cache</a><a class="pill" href="#articles">trainium</a><a class="pill" href="#articles">vllm</a></p></article></template>
+<template id="tpl-profiler-attribution-vs-physical-bounds"><article><div class="meta">2026-12-17 · 8 min read · by <a href="#top">Raj Thakur</a></div><h1>Your Profiler Is Lying by Omission: Check Attribution Against Physical Bounds</h1><p class="lede">A vLLM trace blamed TP8 all-reduce. Bytes divided by bandwidth showed waiting, host graph-capture gaps, and only then a real MoE GEMM roofline split.</p><p><strong>Short answer:</strong> a profiler tells you where time elapsed, not why. Before rewriting a collective, divide bytes by bandwidth. In a December 15, 2026 vLLM case study, that bound showed a TP8 all-reduce range was mostly waiting, host graph-capture gaps were the cause, and only after removing host noise did the real MoE GEMM roofline appear.</p>
+<p class="meta">Primary source: vLLM Blog, “When the Trace Blamed All-Reduce” (Dec 15, 2026). Figures below are project-reported on one 8-GPU AMD Instinct MI355X node serving gpt-oss-120b W4A8 MoE; I have not independently reproduced them.</p>
+<h2>The trace blamed all-reduce</h2><p>In tensor-parallel-8 prefill, a rocprof trace put QuickReduce all-reduce at nearly half the step. The tempting fix was to rewrite the collective. For a 4096-token prefill chunk, estimated two-pass all-reduce wire traffic was roughly 39 MB, an upper bound because the profiled INT4 path moves fewer bytes. At 150–240 GB/s sustained by a clean collective on that system, transfer should take about 0.16–0.26 ms.</p>
+<table><tr><th>Quantity</th><th>Value</th><th>Interpretation</th></tr><tr><td>Estimated traffic</td><td>~39 MB</td><td>Upper bound</td></tr><tr><td>Expected transfer</td><td>0.16–0.26 ms</td><td>Bytes ÷ bandwidth</td></tr><tr><td>Measured stagger</td><td>7.81 ms</td><td>~30× larger: waiting dominates</td></tr><tr><td>Last rank pass-through</td><td>0.17 ms</td><td>Consistent with transfer bound</td></tr></table>
+<h2>Attribution is not causation</h2><p>Seven ranks arrived early and waited inside the blocking collective range; rank 0 arrived last and passed through quickly. The profiler attribution was correct. The causal conclusion—“all-reduce is slow”—was not.</p>
+<h2>Check the host timeline</h2><p>Back-to-back runs repeated per-iteration GPU compute within 0.7%, yet throughput swung from 53.3 to 42.9 requests/s. The slow run had 130–160 ms host gaps hitting all eight ranks. Root cause: incomplete HIP graph capture. Captured shapes replayed as graphs; uncaptured shapes fell back to eager per-kernel dispatch, where a contended CPU could stall launches and idle every GPU. Switching affected paths to AITER kernels cut sample stagger from 7.81 ms to 0.017 ms, about 460×. No interconnect fix makes a bandwidth-bound transfer 460× faster.</p>
+<h2>Then the real kernel bottleneck</h2><p>After host noise was removed, the W4A8 grouped MoE GEMM showed opposite regimes. At decode-like M=16, arithmetic intensity was about 3.8 FLOP/byte and the kernel reached about 76% of the 8 TB/s specification memory roof: reduce bytes, padding, and latency. At prefill-like large M, intensity rose to about 680 FLOP/byte but throughput was 1.19 PFLOP/s, about 24% of the specification compute roof: tile shape, pipelining, and occupancy are the levers. The authors report up to 63% higher decode-heavy and 48% higher prefill-heavy throughput versus their previously published MI355X baseline.</p>
+<div class="callout"><strong>Checklist:</strong> bound bytes/bandwidth; separate waiting from work; inspect host gaps; verify graph capture coverage; only then optimize the kernel against its roofline regime.</div>
+<h2>Source</h2><p><a href="https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce">vLLM Blog: When the Trace Blamed All-Reduce</a>.</p>
+<h2>Related</h2><p>See <a href="#articles" data-open="tpl-disaggregated-prefill-decode-explained" data-open="disaggregated-prefill-decode-explained">disaggregated prefill/decode</a> and <a href="#articles" data-open="tpl-kv-cache-transfer-fp8-nixl-efa" data-open="kv-cache-transfer-fp8-nixl-efa">KV-cache transfer</a>.</p><p><a class="pill" href="#articles">performance</a><a class="pill" href="#articles">vllm</a></p></article></template>
+<script>const MODELS=[{"rank": 1, "id": "kimi-k31-pro", "name": "Kimi K3.1 Pro", "aa": 43, "effort": "default", "pubTotal": "2.8T", "pubActive": "104B", "L": 93, "h": 7168, "heads": 96, "kv": 96, "hd": 128, "inter": 33792, "vocab": 163840, "tied": false, "denseLayers": 1, "moeLayers": 92, "experts": 896, "topk": 16, "shared": 2, "expertIn": 3584, "moeInter": 3072, "sharedInter": 3072, "sharedMat": 3, "attnParams": 36190000000.0, "attn": "69 KDA linear + 24 Gated DSA (MLA) \u00b7 latent MoE", "attnNote": "KDA 30.62B + MLA/DSA 5.57B, from config dims", "moeProj": 4730000000.0, "kvValues": 13824, "core": {"layers": 24, "heads": 96, "qk": 192, "v": 128, "cap": 2048}, "extra": 401000000.0, "extraName": "Vision encoder (MoonViT-V2)", "note": "KV = 24 MLA layers \u00d7 576 latent values; 69 KDA layers keep fixed recurrent state, no growing KV. DSA attends top-2048.", "repo": "moonshotai/Kimi-K3.1-Pro", "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 2, "id": "deepseek-v41-flash-1214", "name": "DeepSeek V4.1 Flash 1214", "aa": 38, "effort": "max", "pubTotal": "552B (+203B Engram)", "pubActive": "16B", "L": 40, "h": 5120, "heads": 64, "kv": 1, "hd": 512, "inter": 2304, "vocab": 129280, "tied": false, "denseLayers": 0, "moeLayers": 40, "experts": 384, "topk": 6, "shared": 1, "moeInter": 2304, "attnParams": 3810000000.0, "attn": "MLA-style 1 KV head \u00d7 512 + compressed sparse attention", "attnNote": "q/kv/o LoRA projections from config (q_lora 1280, o_lora 1024)", "kvValues": 20480, "core": {"layers": 40, "heads": 64, "qk": 576, "v": 512, "cap": 2048}, "extra": 203000000000, "extraName": "Engram n-gram tables (lookup, off-GPU friendly)", "note": "KV shown as uncompressed upper bound (40\u00d7512); compress_ratios schedule lowers real KV. Engram tables excluded from AA's 552B; active here excludes Engram lookups, so below published 16B.", "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 3, "id": "mistral-5-flash", "name": "Mistral 5 Flash (Preview)", "aa": 37, "effort": "max", "pubTotal": "422B", "pubActive": "24B", "L": 52, "h": 5632, "heads": 32, "kv": 1, "hd": 256, "inter": 22528, "vocab": 262144, "tied": false, "denseLayers": 4, "denseMat": 2, "moeLayers": 36, "experts": 512, "topk": 10, "shared": 1, "expertIn": 1536, "expertMat": 2, "moeInter": 7168, "sharedInter": 7168, "sharedMat": 2, "attnParams": 6500000000.0, "attn": "40 GDP linear + 12 sparse MQA (DSA top-2048) \u00b7 latent MoE", "attnNote": "estimated from params.json dims; repo ships params.json, not config.json", "moeProj": 620000000.0, "kvValues": 6144, "core": {"layers": 12, "heads": 32, "qk": 256, "v": 256, "cap": 2048}, "extra": 2100000000.0, "extraName": "Vision encoder + MTP head (est.)", "note": "Only 12 of 52 mixer blocks keep a KV cache. Attention params estimated to reconcile published 422.1B total.", "repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview", "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/params.json", "verified": "2026-12-19"}, {"rank": 4, "id": "amazon-ergo", "name": "Amazon Ergo", "aa": 35, "effort": "default", "pubTotal": "1.1T", "pubActive": "55B", "L": 64, "h": 8192, "heads": 64, "kv": 8, "hd": 128, "inter": 32768, "vocab": 262144, "tied": false, "denseLayers": 1, "denseMat": 2, "moeLayers": 63, "experts": 256, "topk": 8, "shared": 1, "expertMat": 2, "moeInter": 4096, "sharedInter": 8192, "sharedMat": 2, "attn": "GQA 64Q/8KV \u00b7 48 sliding-window-512 + 16 global", "kvValues": 131072, "core": {"layers": 16, "heads": 64, "qk": 128, "v": 128, "winLayers": 48, "win": 512}, "note": "KV is full-attention upper bound; 48 layers cap at 512-token window, so long-context KV is far lower. Experts are 2-matrix ReLU\u00b2.", "repo": "Amazon-FMR/Ergo", "source": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 5, "id": "mistral-5-nano", "name": "Mistral 5 Nano (Preview)", "aa": 33, "effort": "max", "pubTotal": "95B", "pubActive": "7B", "L": 40, "h": 3072, "heads": 16, "kv": 1, "hd": 256, "inter": 12288, "vocab": 262144, "tied": false, "denseLayers": 4, "denseMat": 2, "moeLayers": 28, "experts": 512, "topk": 10, "shared": 1, "expertIn": 768, "expertMat": 2, "moeInter": 4096, "sharedInter": 4096, "sharedMat": 2, "attnParams": 1600000000.0, "attn": "32 GDP linear + 8 sparse MQA (DSA top-2048) \u00b7 latent MoE", "attnNote": "estimated from params.json dims; repo ships params.json, not config.json", "moeProj": 130000000.0, "kvValues": 4096, "core": {"layers": 8, "heads": 16, "qk": 256, "v": 256, "cap": 2048}, "extra": 630000000.0, "extraName": "Vision encoder + MTP head (est.)", "note": "Only 8 mixer blocks keep a KV cache. Dense FFN width and attention params estimated to reconcile published 95.2B total.", "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview", "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/params.json", "verified": "2026-12-19"}, {"rank": 6, "id": "tencent-hy4", "name": "Tencent Hy4", "aa": 32, "effort": "default", "pubTotal": "774B", "pubActive": "50B", "L": 78, "h": 6144, "heads": 64, "kv": 8, "hd": 128, "inter": 18432, "vocab": 120832, "tied": false, "denseLayers": 1, "moeLayers": 77, "experts": 256, "topk": 8, "shared": 1, "moeInter": 2048, "attnParams": 20720000000.0, "attn": "Gated MLA + DSA top-2048, every layer", "attnNote": "MLA projections + elementwise output gate, from config dims", "kvValues": 44928, "core": {"layers": 78, "heads": 64, "qk": 256, "v": 256, "cap": 2048}, "extra": 4300000000.0, "extraName": "Vision encoder + DFly2 drafter (est.)", "note": "MLA latent KV: 78 \u00d7 (512+64) values/token. DSA indexer recomputed in 21 layers, reused in 57 (IndexCache).", "repo": "tencent/Hy4", "source": "https://huggingface.co/tencent/Hy4/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 7, "id": "muse-glimmer-15", "name": "Muse Glimmer 1.5", "aa": 31, "effort": "xhigh", "pubTotal": "30B", "pubActive": "30B (dense)", "L": 52, "h": 6656, "heads": 32, "kv": 2, "hd": 128, "inter": 19968, "vocab": 202048, "tied": false, "denseLayers": 52, "attnParams": 4430000000.0, "attn": "Dense GQA 32Q/2KV \u00b7 39 sliding-window-2048 + 13 global", "attnNote": "QKV+O + gated-attention projection, from config dims", "kvValues": 26624, "core": {"layers": 13, "heads": 32, "qk": 128, "v": 128, "winLayers": 39, "win": 2048}, "extra": 1800000000.0, "extraName": "Perception (vision) encoder", "note": "Only dense model in the top 10. KV upper bound; 39 layers cap at 2048-token window.", "repo": "meta-models/Muse-Glimmer-1.5-30B", "source": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 8, "id": "ling-32-flash", "name": "Ling 3.2 Flash", "aa": 29, "effort": "default", "pubTotal": "560B (+MTP/vision)", "pubActive": "25B", "L": 72, "h": 4096, "heads": 64, "kv": 64, "hd": 128, "inter": 10240, "vocab": 157184, "tied": false, "denseLayers": 4, "moeLayers": 68, "experts": 512, "topk": 8, "shared": 1, "moeInter": 1280, "attnParams": 13340000000.0, "attn": "63 KDA linear + 9 gated MLA", "attnNote": "KDA projections 12.7B + MLA 0.63B, from config dims", "kvValues": 5184, "core": {"layers": 9, "heads": 64, "qk": 192, "v": 128}, "extra": 8620000000.0, "extraName": "MTP layer + vision encoder", "note": "Tied at AA 29 with ERNIE 5.5 Flash. KV only in 9 MLA layers; 63 KDA layers keep fixed state.", "repo": "inclusionAI/Ling-3.2-flash", "source": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 9, "id": "ernie-55-flash", "name": "ERNIE 5.5 Flash Preview", "aa": 29, "effort": "default", "pubTotal": "280B", "pubActive": "14B", "L": 43, "h": 4096, "heads": 64, "kv": 1, "hd": 512, "inter": 14336, "vocab": 201216, "tied": false, "denseLayers": 1, "moeLayers": 42, "experts": 512, "topk": 10, "shared": 1, "expertIn": 2048, "moeInter": 2048, "sharedIn": 4096, "sharedInter": 2048, "attnParams": 5700000000.0, "attn": "37 HCA compressed + 6 MLA-DSA \u00b7 latent MoE", "attnNote": "estimated to reconcile published 280B total", "moeProj": 700000000.0, "kvValues": 3604, "core": {"layers": 6, "heads": 64, "qk": 256, "v": 256, "cap": 2048}, "note": "Tied at AA 29 with Ling 3.2 Flash. HCA caches 1 entry per 128 tokens; KV/token is the effective average, not a per-layer cache.", "repo": "baidu/ERNIE-5.5-Flash-Preview", "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/config.json", "verified": "2026-12-19"}, {"rank": 10, "id": "inkling-2-small", "name": "Inkling 2 Small", "aa": 28, "effort": "default", "pubTotal": "594B", "pubActive": "17B", "L": 48, "h": 4608, "heads": 48, "kv": 8, "hd": 128, "inter": 2304, "vocab": 201024, "tied": false, "denseLayers": 0, "moeLayers": 48, "experts": 384, "topk": 8, "shared": 0, "moeInter": 2304, "attnParams": 4530000000.0, "attn": "GQA 48Q/8KV \u00b7 40 sliding-window-1024 + 8 global", "attnNote": "QKV+O + attention gate, from config dims", "kvValues": 98304, "core": {"layers": 8, "heads": 48, "qk": 128, "v": 128, "winLayers": 40, "win": 1024}, "extra": 2040000000.0, "extraName": "MTP drafter + vision encoder", "note": "KV upper bound; 40 layers cap at 1024-token window. No shared expert.", "repo": "thinkingmachines/Inkling-2-Small", "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json", "verified": "2026-12-19"}];</script><script>
+/* Model Breakdown Explorer v21 — SINGLE SOURCE for math + rendering.
+   Data: MODELS (embedded from models.json in the page; models.json is the data file).
+   Pure core: computeScenario(model, cfg) — golden-tested headless in Node.
+   All outputs are roofline ESTIMATES, not benchmarks. */
+const HW={h100:{name:'H100 SXM',bf16:494e12,fp8:989e12,bw:3.35e12,memGB:80},
+ h200:{name:'H200',bf16:494e12,fp8:989e12,bw:4.8e12,memGB:141},
+ trn2:{name:'Trainium2',bf16:667e12,fp8:1299e12,bw:2.9e12,memGB:96}};
+const GiB=1073741824, TTFT_DERATE=0.5; // assumed prefill MFU for TTFT estimate
+const ex$=id=>document.getElementById(id);
+function fmtB(n){return n>=1e12?(n/1e12).toFixed(2)+'T':n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n).toLocaleString('en-US');}
+function fmtGiB(bytes){const g=bytes/GiB;return (g>=100?g.toFixed(0):g>=10?g.toFixed(1):g.toFixed(2))+' GiB';}
+function modules(m){
+ const emb=m.vocab*m.h, head=m.tied?0:emb, norms=m.L*2*m.h+m.h, rows=[];
+ rows.push({name:'Token embedding',params:emb,active:0,note:'lookup, no matmul',formula:'vocab × hidden = '+m.vocab.toLocaleString()+' × '+m.h.toLocaleString()});
+ let attn,attnNote;
+ if(m.attnParams){attn=m.attnParams;attnNote=m.attnNote||'from config dimensions (hybrid mixer)';}
+ else if(m.mla){const a=m.mla;attn=m.L*(m.h*a.qLora+a.qLora*m.heads*(a.qkNope+a.qkRope)+m.h*(a.kvLora+a.qkRope)+a.kvLora*m.heads*(a.qkNope+a.vDim)+m.heads*a.vDim*m.h);
+  attnNote='MLA: q_lora '+a.qLora+', kv_lora '+a.kvLora+', qk '+(a.qkNope+a.qkRope)+', v '+a.vDim;}
+ else{attn=m.L*(m.h*m.heads*m.hd+2*m.h*m.kv*m.hd+m.heads*m.hd*m.h);
+  attnNote='Q '+fmtB(m.L*m.h*m.heads*m.hd)+' · K+V '+fmtB(2*m.L*m.h*m.kv*m.hd)+' · O '+fmtB(m.L*m.heads*m.hd*m.h);}
+ rows.push({name:'Attention / mixer projections',params:attn,active:attn,note:attnNote,formula:m.attnParams?'summed from config dims (see note)':'L × (Q + K + V + O) projection matrices'});
+ rows.push({name:'Attention core (scores+softmax+AV)',params:0,active:0,core:true,note:'no weights; cost grows with context',formula:'2 × heads × (qk+v) × attended tokens (window/DSA-capped)'});
+ const denseL=m.denseLayers||0, moeL=m.moeLayers!=null?m.moeLayers:m.L-denseL;
+ if(denseL>0||!m.experts){const nl=m.experts?denseL:m.L,p=nl*(m.denseMat||3)*m.h*m.inter;
+  rows.push({name:'MLP '+(m.denseMat===2?'up/down (ReLU²)':'gate/up/down')+(m.experts?' (dense layers)':''),params:p,active:p,note:(m.denseMat||3)+' matrices per layer',formula:nl+' layers × '+(m.denseMat||3)+' × hidden '+m.h.toLocaleString()+' × inter '+m.inter.toLocaleString()});}
+ if(m.experts){const per=(m.expertMat||3)*(m.expertIn||m.h)*(m.moeInter||m.inter),tot=moeL*m.experts*per,act=moeL*m.topk*per;
+  rows.push({name:'MoE routed experts ('+m.experts+', top-'+m.topk+')',params:tot,active:act,note:'per expert '+fmtB(per)+' params'+(m.expertIn?' · latent input '+m.expertIn:''),formula:moeL+' MoE layers × '+m.experts+' experts × '+(m.expertMat||3)+' × '+(m.expertIn||m.h).toLocaleString()+' × '+(m.moeInter||m.inter).toLocaleString()});
+  if(m.shared){const sp=moeL*m.shared*(m.sharedMat||m.expertMat||3)*(m.sharedIn||m.h)*(m.sharedInter||m.moeInter||m.inter);
+   rows.push({name:'Shared expert(s) ('+m.shared+', always on)',params:sp,active:sp,note:'runs for every token',formula:moeL+' × '+m.shared+' × '+(m.sharedMat||m.expertMat||3)+' × '+(m.sharedIn||m.h).toLocaleString()+' × '+(m.sharedInter||m.moeInter||m.inter).toLocaleString()});}
+  if(m.moeProj)rows.push({name:'Latent MoE in/out projections',params:m.moeProj,active:m.moeProj,note:'hidden ↔ expert latent, per MoE layer',formula:'from config dims, summed over MoE layers'});
+  rows.push({name:'Router',params:moeL*m.h*m.experts,active:moeL*m.h*m.experts,note:'gate matrix per MoE layer',formula:moeL+' × hidden × '+m.experts+' experts'});}
+ if(m.extra)rows.push({name:m.extraName||'Vision / MTP / other',params:m.extra,active:0,extra:true,note:'in checkpoint, NOT on text decode path — excluded from text-serving weights by default',formula:'published / estimated checkpoint component'});
+ rows.push({name:'Norms',params:norms,active:norms,note:'2 per layer + final',formula:'(2L+1) × hidden'});
+ rows.push({name:'LM head',params:head,active:head,note:m.tied?'tied to embedding':'untied',formula:'vocab × hidden'});
+ return rows;}
+function kvPerToken(m){return m.kvValues!=null?m.kvValues:m.mla?m.L*(m.mla.kvLora+m.mla.qkRope):2*m.L*m.kv*m.hd;} // values, full-attention equivalent
+/* KV stored vs read: window layers store/read at most `win` tokens; DSA layers
+   store the full latent but read at most `cap` selected tokens per decode step. */
+function kvGeom(m){
+ const c=m.core||{layers:m.L}, gL=c.layers, wL=c.winLayers||0;
+ const vpl=kvPerToken(m)/(gL+wL); // values per KV layer per token
+ return {gL:gL,wL:wL,vpl:vpl,cap:c.cap||0,win:c.win||0,
+  stored:function(S){return vpl*(gL*S+wL*Math.min(S,c.win||S));},        // values per sequence
+  read:function(S){return vpl*(gL*Math.min(S,c.cap||S)+wL*Math.min(S,c.win||S));}};} // values read per decode step per sequence
+function totals(m){const r=modules(m);return{rows:r,total:r.reduce((s,x)=>s+x.params,0),
+ textTotal:r.reduce((s,x)=>s+(x.extra?0:x.params),0),
+ active:r.reduce((s,x)=>s+x.active,0),kv:kvPerToken(m)};}
+function coreFlops(m,seq,prefill){ // per token
+ if(m.core){const c=m.core,eff=c.layers*Math.min(seq,c.cap||seq)+(c.winLayers||0)*Math.min(seq,c.win||seq);
+  return 2*c.heads*((c.qk||c.hd)+(c.v||c.hd))*eff*(prefill?0.5:1);}
+ const per=m.mla?2*m.heads*((m.mla.qkNope+m.mla.qkRope)+m.mla.vDim)*seq:4*m.heads*m.hd*seq;
+ return m.L*per*(prefill?0.5:1);}
+/* cfg: {hw,prec,TP,PP,DP,EP,B,S,linkGBs,includeExtra} */
+function computeScenario(m,cfg){
+ const hw=HW[cfg.hw],prec=cfg.prec,TP=cfg.TP,PP=cfg.PP,DP=cfg.DP,EP=cfg.EP,B=cfg.B,S=cfg.S;
+ const link=cfg.linkGBs*1e9, peak=prec===1?hw.fp8:hw.bf16, ridge=peak/hw.bw;
+ const t=totals(m), kg=kvGeom(m);
+ const moeL=m.moeLayers!=null?m.moeLayers:m.L-(m.denseLayers||0);
+ const perExpert=m.experts?(m.expertMat||3)*(m.expertIn||m.h)*(m.moeInter||m.inter):0;
+ const expertParams=m.experts?moeL*m.experts*perExpert:0;
+ const expertActive=m.experts?moeL*m.topk*perExpert:0;
+ /* Topology: EP ranks overlay the TP×DP grid. If EP > TP×DP there are more
+    devices than the attention grid, so attention is replicated into
+    attnDP = max(DP, EP/TP) groups and the batch splits B/attnDP per group.
+    KV, comm and the expert-union all use the per-group batch. */
+ const devices=PP*Math.max(TP*DP,m.experts?EP:0);
+ const attnDP=m.experts?Math.max(DP,EP/TP):DP;
+ const Bg=B/attnDP; // sequences per attention group / per device
+ const distinct=m.experts?m.experts*(1-Math.pow(1-m.topk/m.experts,Bg)):0; // expected union, uniform routing
+ const extraParams=cfg.includeExtra?(m.extra||0):0;
+ const nonExpert=(t.textTotal-expertParams)+extraParams;
+ const wDev=(nonExpert/(TP*PP)+expertParams/((m.experts?EP:1)*PP))*prec;
+ const kvStoredDev=kg.stored(S)*prec*Bg/(TP*PP);
+ const actDev=Bg*m.h*2*10/TP;
+ const devTotal=wDev+kvStoredDev+actDev;
+ const memBytes=hw.memGB*1e9, headroom=memBytes-devTotal, fits=headroom>=0;
+ const actB=2; // activations BF16
+ const tpComm=TP>1?m.L*2*(2*(TP-1)/TP)*m.h*actB*Bg:0;      // 2 all-reduces/layer, ring
+ const ppComm=PP>1?(PP-1)*m.h*actB*Bg:0;
+ const epDim=m.expertIn||m.h;                                // latent MoE dispatches the latent, not hidden
+ const epComm=(m.experts&&EP>1)?moeL*2*m.topk*epDim*actB*Bg:0; // dispatch+combine
+ const commBytes=tpComm+ppComm+epComm, commTime=commBytes/link;
+ const flopsPerTok=2*t.active+coreFlops(m,S,false);
+ const totalFlops=B*flopsPerTok;
+ const expertBytesDev=m.experts?moeL*distinct*perExpert*prec/(EP*PP):0;
+ const nonExpertBytesDev=(t.active-expertActive)*prec/(TP*PP);
+ const kvReadDev=kg.read(S)*prec*Bg/(TP*PP);
+ const bytesDev=nonExpertBytesDev+expertBytesDev+kvReadDev;
+ const tCompute=totalFlops/(devices*peak), tMemory=bytesDev/hw.bw;
+ const tStep=Math.max(tCompute,tMemory)+commTime;
+ const toks=B/tStep, tpotMs=tStep*1000;
+ const mfu=totalFlops/(tStep*devices*peak), mbu=bytesDev/(tStep*hw.bw);
+ const achievedPerDev=totalFlops/devices/tStep;              // same device count as MFU denominator
+ const intensityDev=(totalFlops/devices)/bytesDev;
+ const ttftFlops=S*(2*t.active+coreFlops(m,S,true));
+ const ttft=ttftFlops/(devices*peak*TTFT_DERATE);            // 1 prompt, derated, excl. queue/transfer/sampling
+ const bottleneck=commTime>=Math.max(tCompute,tMemory)?'interconnect comm':(tMemory>=tCompute?'HBM bandwidth (memory)':'compute');
+ const layout=m.experts
+   ? devices+' devices = '+attnDP+'×TP'+TP+' attention replicas'+(PP>1?' × PP'+PP:'')+' + EP'+EP+' expert overlay'
+   : devices+' devices = TP'+TP+' × PP'+PP+' × DP'+DP;
+ const warnings=[];
+ if(m.kv&&TP>m.kv)warnings.push('TP'+TP+' exceeds '+m.kv+' KV head(s): KV cannot split by head — a real system replicates KV or uses sequence/context parallel. Numbers assume ideal KV sharding (upper bound).');
+ if(m.heads&&TP>m.heads)warnings.push('TP'+TP+' exceeds '+m.heads+' attention heads.');
+ if(m.experts&&m.experts%EP!==0)warnings.push('EP'+EP+' does not divide '+m.experts+' experts: uneven expert placement / load imbalance in practice.');
+ if(B%attnDP!==0)warnings.push('Batch '+B+' is not divisible by '+attnDP+' attention group(s): groups get uneven sequence counts; per-device batch shown as the average '+Bg.toFixed(2)+'.');
+ if(PP>m.L)warnings.push('PP'+PP+' exceeds '+m.L+' layers.');
+ if(!m.experts&&EP>1)warnings.push('Dense model: EP'+EP+' has no experts to shard and is ignored.');
+ if(m.experts&&EP<TP*DP)warnings.push('EP'+EP+' is smaller than the TP×DP grid ('+(TP*DP)+'): expert ranks overlay inside the attention grid; each device hosts experts for EP ranks sharing it.');
+ return {hw:hw,prec:prec,TP:TP,PP:PP,DP:DP,EP:EP,B:B,S:S,peak:peak,ridge:ridge,t:t,kg:kg,moeL:moeL,
+  perExpert:perExpert,expertParams:expertParams,expertActive:expertActive,devices:devices,attnDP:attnDP,Bg:Bg,
+  distinct:distinct,wDev:wDev,kvStoredDev:kvStoredDev,actDev:actDev,devTotal:devTotal,memBytes:memBytes,
+  headroom:headroom,fits:fits,tpComm:tpComm,ppComm:ppComm,epComm:epComm,epDim:epDim,commBytes:commBytes,
+  commTime:commTime,flopsPerTok:flopsPerTok,totalFlops:totalFlops,expertBytesDev:expertBytesDev,
+  nonExpertBytesDev:nonExpertBytesDev,kvReadDev:kvReadDev,bytesDev:bytesDev,tCompute:tCompute,tMemory:tMemory,
+  tStep:tStep,toks:toks,tpotMs:tpotMs,mfu:mfu,mbu:mbu,achievedPerDev:achievedPerDev,intensityDev:intensityDev,
+  ttft:ttft,bottleneck:bottleneck,layout:layout,warnings:warnings};}
+const TAKEAWAYS={
+ 'kimi-k31-pro':'Largest open model here, yet only 24 of 93 layers grow a KV cache — the 69 KDA layers keep fixed recurrent state, and DSA reads at most 2,048 tokens per step. Serving cost is dominated by touching the expert union, not by KV.',
+ 'deepseek-v41-flash-1214':'Small active footprint with a 203B Engram lookup table kept off the text matmul path. KV shown is an uncompressed upper bound; the compress-ratio schedule lowers real KV.',
+ 'mistral-5-flash':'Latent MoE with only 12 KV-caching mixer blocks out of 52, so KV per token is tiny for a 422B checkpoint. Attention params are estimated from params.json dims.',
+ 'amazon-ergo':'GQA with 48 sliding-window-512 layers and 16 global: stored KV at long context is far below the full-attention upper bound in the compare table. 2-matrix ReLU² experts.',
+ 'mistral-5-nano':'The small sibling: 8 KV-caching blocks, latent MoE, 95B checkpoint. Dense width and attention params are estimated to reconcile the published total.',
+ 'tencent-hy4':'Gated MLA + DSA in every one of 78 layers: latent KV is compact per layer but there are many layers, and DSA caps each read at 2,048 tokens.',
+ 'muse-glimmer-15':'The only dense model in the top 10 — every parameter is active every token, so decode is a pure weights-bandwidth problem; 39 window layers cap KV growth.',
+ 'ling-32-flash':'63 KDA linear layers + 9 gated MLA: KV lives in 9 layers only. MTP + vision (8.62B) sit off the text path and are excluded from text-serving weights by default.',
+ 'ernie-55-flash':'HCA caches roughly 1 entry per 128 tokens in 37 layers, so KV/token here is an effective average, not a per-layer cache. Attention params estimated to reconcile 280B.',
+ 'inkling-2-small':'40 sliding-window-1024 layers + 8 global, no shared expert. Full-attention KV/token looks huge; window-aware stored KV at long context is much lower.'};
+function reconText(m,t){
+ const pub=parseFloat(m.pubActive), comp=t.active/1e9;
+ let s='Active reconciliation: computed '+comp.toFixed(2)+'B vs published '+m.pubActive+
+  '. Definition here: matmul parameters touched per text token — attention/mixer + dense MLP + top-k routed + shared + latent projections + router + norms + LM head. Excluded: token embedding (lookup), vision/MTP/Engram.';
+ if(!isNaN(pub)&&pub>0){const d=100*(comp-pub)/pub;
+  s+=' Difference '+(d>=0?'+':'')+d.toFixed(1)+'%.';
+  if(m.id==='deepseek-v41-flash-1214')s+=' Gap is Engram lookups, counted in published active but excluded here.';
+  else if(m.id==='muse-glimmer-15')s+=' Published 30B is the whole checkpoint (embedding + vision included); computed active excludes both.';
+  else if(d<-8)s+=' ⚠ Unexplained gap: published active is materially higher than every matmul module in the public config sums to — flagged, not fudged.';
+  else if(Math.abs(d)>5)s+=' Residual likely definition/rounding in the published figure.';
+  else s+=' Within rounding/definition noise.';}
+ return s;}
+function explorer(){
+ const m=MODELS.find(x=>x.id===ex$('ex-model').value)||MODELS[0];
+ const cfg={hw:ex$('ex-hw').value,prec:+ex$('ex-prec').value,TP:+ex$('ex-tp').value,PP:+ex$('ex-pp').value,
+  DP:+ex$('ex-dp').value,EP:+ex$('ex-ep').value,B:Math.max(1,+ex$('ex-batch').value||1),
+  S:Math.max(1,+ex$('ex-seq').value||1),linkGBs:Math.max(1,+ex$('ex-link').value||400),
+  includeExtra:ex$('ex-extra').checked};
+ const r=computeScenario(m,cfg),t=r.t,hw=r.hw,prec=r.prec;
+ window.__exResult=r; window.__exModel=m;
+ ex$('ex-title').textContent='#'+m.rank+' '+m.name;
+ ex$('ex-config').innerHTML='<strong>AA Intelligence Index v5.1: '+m.aa+'</strong> ('+m.effort+' effort, checked 2026-12-19) · published '+m.pubTotal+' total / '+m.pubActive+' active · computed '+fmtB(t.total)+' checkpoint / '+fmtB(t.textTotal)+' text-serving / '+fmtB(t.active)+' active per token<br>'+
+  m.attn+' · '+m.L+' layers · hidden '+m.h.toLocaleString()+' · inter '+(m.moeInter?m.moeInter+' (expert) / '+m.inter+' (dense)':m.inter.toLocaleString())+
+  ' · heads '+m.heads+' · KV heads '+m.kv+' · head dim '+m.hd+' · vocab '+m.vocab.toLocaleString()+(m.experts?' · experts '+m.experts+' top-'+m.topk:' · dense')+
+  '<br>Config source: <a href="'+m.source+'">'+m.source+'</a> · last verified '+m.verified+(m.note?'<br>'+m.note:'');
+ ex$('ex-scenario').innerHTML=m.name+' · '+hw.name+' · '+(prec===1?'FP8':'BF16')+' · TP'+r.TP+' PP'+r.PP+' DP'+r.DP+' EP'+r.EP+
+  ' · batch '+r.B+' · context '+r.S.toLocaleString()+' · link '+cfg.linkGBs+' GB/s'+(cfg.includeExtra?' · incl. vision/MTP/Engram':' · text-serving weights only')+
+  '<span class="badge">roofline estimate</span>';
+ ex$('ex-verdict').innerHTML='<b>'+(r.fits?'✓ Fits':'✗ Does not fit')+'</b> — '+r.layout+'. Bottleneck: <b>'+r.bottleneck+'</b>. '+
+  'Per-device '+fmtGiB(r.devTotal)+' of '+(r.memBytes/GiB).toFixed(1)+' GiB ('+hw.memGB+' GB), headroom '+(r.headroom>=0?'+':'−')+fmtGiB(Math.abs(r.headroom))+'. '+
+  'Decode ≈ <b>'+Math.round(r.toks).toLocaleString()+' tok/s</b> aggregate, TPOT '+r.tpotMs.toFixed(2)+' ms ('+Math.round(1000/r.tpotMs)+' tok/s per user) at batch '+r.B+'.';
+ ex$('ex-warnings').innerHTML=r.warnings.length?'<div class="warnlist" role="alert">'+r.warnings.map(w=>'<p>⚠ '+w+'</p>').join('')+'</div>':'';
+ // KPIs (painted directly from the same result object — no text parsing)
+ ex$('kpi-toks').textContent=Math.round(r.toks).toLocaleString();
+ ex$('kpi-toks-sub').textContent='aggregate decode · roofline upper bound';
+ ex$('kpi-tpot').textContent=r.tpotMs.toFixed(2)+' ms';
+ ex$('kpi-tpot-sub').textContent=Math.round(1000/r.tpotMs)+' tok/s per user · step = max(compute, memory) + comm';
+ ex$('kpi-ttft').textContent=r.ttft>=1?r.ttft.toFixed(2)+' s':Math.round(r.ttft*1000)+' ms';
+ ex$('kpi-ttft-sub').textContent='1 prompt × '+r.S.toLocaleString()+' tok on '+r.devices+' devices, derated to '+(TTFT_DERATE*100)+'% MFU; excl. queue/transfer/sampling';
+ ex$('kpi-mfu').textContent=(100*r.mfu).toFixed(1)+'%';
+ ex$('ring-mfu').style.setProperty('--p',Math.min(100,100*r.mfu));
+ ex$('kpi-mbu').textContent=(100*r.mbu).toFixed(1)+'%';
+ ex$('ring-mbu').style.setProperty('--p',Math.min(100,100*r.mbu));
+ ex$('kpi-mem').textContent=fmtGiB(r.devTotal);
+ ex$('kpi-fit').textContent='of '+(r.memBytes/GiB).toFixed(1)+' GiB ('+hw.memGB+' GB) · '+(r.headroom>=0?'+':'−')+fmtGiB(Math.abs(r.headroom))+' headroom · '+(r.fits?'fits ✓':'does not fit ✗');
+ ex$('ex-takeaway').innerHTML='<p>'+(TAKEAWAYS[m.id]||'')+'</p><p class="recon">'+reconText(m,t)+'</p>';
+ // module blocks + table (same rows)
+ const COLORS=['#22d3ee','#a78bfa','#f5a80b','#34d399','#f472b6','#7dd3fc','#fbbf24','#94a3b8','#fb7185','#4ade80'];
+ const rows=t.rows.filter(x=>x.params>0);
+ ex$('ex-stack').innerHTML=rows.map((x,i)=>'<i style="width:'+(100*x.params/t.total)+'%;background:'+COLORS[i%COLORS.length]+'"></i>').join('');
+ ex$('ex-blocks').innerHTML=rows.map((x,i)=>{const share=100*x.params/t.total;
+  return '<div class="block" style="flex:'+Math.max(share,4)+' 1 170px"><div class="bn"><span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span>'+x.name+'</div>'+
+  '<div class="bv"><b>'+fmtB(x.params)+'</b> params · '+share.toFixed(1)+'%<br>'+fmtGiB(x.params*prec)+' at '+(prec===1?'FP8':'BF16')+(x.extra?' · excluded by default':'')+'</div>'+
+  '<div class="bf">'+x.formula+'</div></div>';}).join('');
+ let mh='<tr><th>Module</th><th>Params</th><th>Share</th><th>Weights</th><th>Decode GFLOP/tok</th><th>Decode bytes/tok</th><th>Intensity FLOP/B</th><th>Bound vs ridge '+r.ridge.toFixed(0)+'</th></tr>';
+ let totBytesTok=0;
+ for(const x of t.rows){
+  const flops=x.core?coreFlops(m,r.S,false):2*x.active;
+  let bytes;
+  if(x.core)bytes=r.kg.read(r.S)*prec;                                   // KV read per seq, window/DSA-capped
+  else if(x.extra||x.active===0)bytes=0;
+  else if(m.experts&&x.name.indexOf('MoE routed')===0)bytes=r.moeL*r.distinct*r.perExpert*prec/r.Bg; // touched-expert union, same as headline
+  else bytes=x.active*prec/r.Bg;                                         // read once per attention group per step
+  totBytesTok+=bytes;
+  const inten=bytes>0?flops/bytes:0, share=t.total?100*x.params/t.total:0;
+  mh+='<tr><td>'+x.name+'<br><span class="assume">'+x.note+'<br>'+x.formula+'</span><div class="bar"><i style="width:'+Math.min(100,share).toFixed(1)+'%"></i></div></td><td>'+fmtB(x.params)+'</td><td>'+share.toFixed(1)+'%</td><td>'+fmtGiB(x.params*prec)+'</td><td>'+(flops/1e9).toFixed(2)+'</td><td>'+fmtB(bytes)+'</td><td>'+(bytes?inten.toFixed(1):'—')+'</td><td>'+(bytes?(inten>=r.ridge?'compute':'memory'):'—')+'</td></tr>';}
+ mh+='<tr><td><strong>Total / active per token</strong></td><td><strong>'+fmtB(t.total)+' checkpoint · '+fmtB(t.textTotal)+' text · '+fmtB(t.active)+' active</strong></td><td>100%</td><td><strong>'+fmtGiB(t.textTotal*prec)+' text</strong></td><td><strong>'+(r.flopsPerTok/1e9).toFixed(1)+'</strong></td><td><strong>'+fmtB(totBytesTok)+'</strong></td><td colspan="2">KV stored ≈ '+(r.kg.stored(r.S)*prec/r.S/1024).toFixed(1)+' KiB/token avg at this context · KV read/step/seq '+(r.kg.read(r.S)*prec/1048576).toFixed(2)+' MiB ('+(prec===1?'FP8':'BF16')+')</td></tr>';
+ ex$('ex-modules').innerHTML=mh;
+ ex$('ex-modsum').textContent='Per-module table — '+fmtB(t.total)+' checkpoint · '+fmtB(t.active)+' active/token · '+(r.flopsPerTok/1e9).toFixed(1)+' GFLOP/token decode';
+ // summary + comm breakdown
+ ex$('ex-summary').innerHTML=
+  '<tr><td>Devices / layout</td><td>'+r.layout+' · batch/device '+r.Bg+'</td></tr>'+
+  '<tr><td>Decode step</td><td>'+r.tpotMs.toFixed(2)+' ms = max(compute '+(r.tCompute*1000).toFixed(2)+' · memory '+(r.tMemory*1000).toFixed(2)+') + comm '+(r.commTime*1000).toFixed(2)+' ms</td></tr>'+
+  '<tr><td>Bytes read / device / step</td><td>'+fmtB(r.bytesDev)+'B = non-expert weights '+fmtB(r.nonExpertBytesDev)+' + expert union '+fmtB(r.expertBytesDev)+' ('+r.distinct.toFixed(0)+' distinct experts/layer expected) + KV read '+fmtB(r.kvReadDev)+'</td></tr>'+
+  '<tr><td>MFU / MBU (roofline)</td><td>'+(100*r.mfu).toFixed(1)+'% / '+(100*r.mbu).toFixed(1)+'% · achieved '+(r.achievedPerDev/1e12).toFixed(1)+' TFLOPS/device of '+(r.peak/1e12).toFixed(0)+' peak</td></tr>'+
+  '<tr><td>TTFT estimate (1 prompt)</td><td>'+r.ttft.toFixed(3)+' s at '+(TTFT_DERATE*100)+'% MFU derate on '+r.devices+' devices; a single prompt may not fill the EP grid — treat as lower-bound latency</td></tr>';
+ ex$('ex-comm').innerHTML='<tr><th>Collective</th><th>Bytes/step/device</th><th>Time at '+cfg.linkGBs+' GB/s</th><th>Formula</th></tr>'+
+  '<tr><td>TP all-reduce</td><td>'+fmtB(r.tpComm)+'B</td><td>'+(r.tpComm/cfg.linkGBs/1e6).toFixed(3)+' ms</td><td>L × 2 collectives × 2(TP−1)/TP × hidden × 2B × batch/device</td></tr>'+
+  '<tr><td>EP all-to-all (dispatch+combine)</td><td>'+fmtB(r.epComm)+'B</td><td>'+(r.epComm/cfg.linkGBs/1e6).toFixed(3)+' ms</td><td>MoE layers × 2 × top-k × '+(m.expertIn?'latent dim '+r.epDim:'hidden '+r.epDim)+' × 2B × batch/device</td></tr>'+
+  '<tr><td>PP point-to-point</td><td>'+fmtB(r.ppComm)+'B</td><td>'+(r.ppComm/cfg.linkGBs/1e6).toFixed(3)+' ms</td><td>(PP−1) × hidden × 2B × batch/device</td></tr>'+
+  '<tr><td><strong>Total comm (not overlapped)</strong></td><td><strong>'+fmtB(r.commBytes)+'B</strong></td><td><strong>'+(r.commTime*1000).toFixed(3)+' ms</strong></td><td>added to step; overlap would lower it</td></tr>';
+ ex$('ex-formulas').textContent='weights/device ≈ (non-expert/(TP·PP) + experts/(EP·PP))×bytes, vision/MTP/Engram '+(cfg.includeExtra?'included (toggle on)':'excluded by default')+
+  ' · KV stored/device = stored-values(seq)×bytes×(batch/attnDP)/(TP·PP), window-aware; KV read uses window/DSA cap'+
+  ' · attnDP = max(DP, EP/TP) when EP exceeds the TP×DP grid, batch/device = batch/attnDP'+
+  ' · expert bytes/step/device = MoE layers × E(1−(1−topk/E)^(batch/attnDP)) × per-expert × bytes/(EP·PP) (expected union, uniform routing)'+
+  ' · step = max(total FLOPs/(devices×peak), bytes/device/BW) + comm/link · MFU denominator = all '+r.devices+' devices'+
+  ' · capacity: vendor GB are decimal (1 GB = 10⁹ B); GiB = 2³⁰ B, so '+hw.memGB+' GB = '+(r.memBytes/GiB).toFixed(1)+' GiB'+
+  ' · perfect load balance, no launch/scheduling overhead, no quantization scales, activations ≈10 hidden buffers/token in flight. Real systems land below this roofline; the gap is the engineering.';
+ ex$('ex-device').innerHTML='<tr><th>Per device</th><th>Memory</th><th>How sharded</th></tr>'+
+  '<tr><td>Weights ('+(cfg.includeExtra?'incl. extra':'text-serving')+')</td><td>'+fmtGiB(r.wDev)+'</td><td>TP splits matrices, PP splits layers'+(m.experts?', EP splits experts':'')+'</td></tr>'+
+  '<tr><td>KV cache (stored, window-aware)</td><td>'+fmtGiB(r.kvStoredDev)+'</td><td>'+r.Bg+' seq/device × stored values at '+r.S.toLocaleString()+' tok, /(TP·PP); read/step is capped separately (see bytes row)</td></tr>'+
+  '<tr><td>Activations (est.)</td><td>'+fmtGiB(r.actDev)+'</td><td>~10 hidden buffers/token in flight</td></tr>'+
+  '<tr><td><strong>Total</strong></td><td><strong>'+fmtGiB(r.devTotal)+' / '+(r.memBytes/GiB).toFixed(1)+' GiB</strong></td><td>'+(r.fits?'fits with '+fmtGiB(r.headroom)+' headroom':'exceeds by '+fmtGiB(-r.headroom)+' — raise TP/PP/EP or quantize')+'</td></tr>';
+ let sh='';
+ for(let p=0;p<Math.min(r.PP,8);p++){sh+='<div class="stage"><span>PP stage '+(p+1)+'<br>layers '+(Math.floor(p*m.L/r.PP)+1)+'–'+Math.floor((p+1)*m.L/r.PP)+'</span><div class="cells">';
+  for(let i=0;i<Math.min(r.TP,16);i++)sh+='<i>TP'+i+'</i>';
+  sh+='</div></div>'+(p<Math.min(r.PP,8)-1?'<div class="arrow">→ p2p</div>':'');}
+ ex$('ex-shard').innerHTML=sh+'<p class="assume">'+r.layout+'. Each attention replica serves '+r.Bg+' of '+r.B+' sequences'+(m.experts?'; EP'+r.EP+' expert ranks overlay the grid (all-to-all dispatch/combine at '+(m.expertIn?'latent dim '+r.epDim:'hidden dim')+')':'')+
+  '. CP/SP: sequence/context parallel shards the sequence instead of heads — same KV math, comm becomes ring/all-gather over seq chunks; use when seq is huge and TP runs out of KV heads ('+m.kv+' KV head(s) here).</p>';
+ // roofline canvas (achieved uses the same device count as MFU)
+ const c=ex$('ex-roof'),ctx=c.getContext('2d');ctx.clearRect(0,0,720,300);
+ ctx.strokeStyle='#24365a';ctx.fillStyle='#9fb0c9';ctx.font='13px sans-serif';
+ const x0=60,y0=260,x1=690,y1=30,logMin=-1,logMax=3;
+ const X=v=>x0+(Math.log10(Math.max(v,0.1))-logMin)/(logMax-logMin)*(x1-x0);
+ const Y=v=>y0-(Math.log10(Math.max(v,1e10))-10)/(Math.log10(r.peak*1.4)-10)*(y0-y1);
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.moveTo(x0,y0);ctx.lineTo(x0,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(X(0.1),Y(hw.bw*0.1));ctx.lineTo(X(r.ridge),Y(r.peak));ctx.lineTo(x1,Y(r.peak));
+ ctx.strokeStyle='#22d3ee';ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;
+ ctx.fillStyle='#f5a80b';ctx.beginPath();ctx.arc(X(r.intensityDev),Y(r.achievedPerDev),7,0,7);ctx.fill();
+ ctx.fillStyle='#e8eefc';ctx.fillText('ridge '+r.ridge.toFixed(0)+' FLOP/B',X(r.ridge)-40,Y(r.peak)-8);
+ ctx.fillText('decode: '+r.intensityDev.toFixed(1)+' FLOP/B · '+(r.achievedPerDev/1e12).toFixed(1)+' TFLOPS/device',Math.min(X(r.intensityDev)+12,420),Y(r.achievedPerDev)-10);
+ ctx.fillStyle='#9fb0c9';ctx.fillText('arithmetic intensity per device (FLOP/byte, log) →',x0,290);
+ ctx.fillText('TFLOPS/device',6,24);
+ ex$('ex-roof-text').textContent='Decode point: intensity '+r.intensityDev.toFixed(1)+' FLOP/byte per device vs ridge '+r.ridge.toFixed(0)+
+  ' — '+(r.intensityDev>=r.ridge?'compute-side':'memory-side')+' of the roofline; achieved '+(r.achievedPerDev/1e12).toFixed(1)+' TFLOPS/device (MFU '+(100*r.mfu).toFixed(1)+'%, MBU '+(100*r.mbu).toFixed(1)+'%). Comm time pulls the point below the roof.';
+ let ch='<tr><th># Model</th><th>AA v5.1 (effort)</th><th>Attention</th><th>Checkpoint</th><th>Text-serving</th><th>Active computed</th><th>KV KiB/token (BF16)</th><th>Text weights FP8</th><th>Text weights BF16</th></tr>';
+ for(const x of MODELS){const xt=totals(x);
+  ch+='<tr'+(x.id===m.id?' class="sel"':'')+'><td>'+x.rank+'. '+x.name+'</td><td>'+x.aa+' ('+x.effort+')</td><td>'+x.attn+'</td><td>'+fmtB(xt.total)+'</td><td>'+fmtB(xt.textTotal)+'</td><td>'+fmtB(xt.active)+'</td><td>'+(xt.kv*2/1024).toFixed(1)+'</td><td>'+fmtGiB(xt.textTotal)+'</td><td>'+fmtGiB(xt.textTotal*2)+'</td></tr>';}
+ ex$('ex-compare').innerHTML=ch;
+ // sync rail + segmented controls
+ document.querySelectorAll('.mcard').forEach(b=>{const on=b.dataset.id===m.id;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on);});
+ document.querySelectorAll('.seg[data-for]').forEach(seg=>{const v=ex$(seg.dataset.for).value;
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));});
+}
+if(typeof document!=='undefined'&&typeof MODELS!=='undefined'&&document.getElementById('ex-model')){
+ (function(){
+  const sel=ex$('ex-model');
+  sel.innerHTML=MODELS.map(m=>'<option value="'+m.id+'"'+(m.id==='kimi-k31-pro'?' selected':'')+'>#'+m.rank+' '+m.name+' · AA '+m.aa+'</option>').join('');
+  ex$('ex-cards').innerHTML=MODELS.map(m=>'<button type="button" class="mcard" role="option" data-id="'+m.id+'" aria-selected="false">'+
+   '<span class="rk">#'+m.rank+' · AA '+m.aa+' · '+m.effort.toUpperCase()+' EFFORT</span><span class="nm">'+m.name+'</span>'+
+   '<span class="arch">'+m.attn+'</span><span class="aa">'+m.pubTotal+' total · '+m.pubActive+' active · checked '+m.verified+'</span></button>').join('');
+  ex$('ex-cards').querySelectorAll('.mcard').forEach(b=>b.addEventListener('click',()=>{
+   sel.value=b.dataset.id;sel.dispatchEvent(new Event('input',{bubbles:true}));}));
+  document.querySelectorAll('.seg[data-for]').forEach(seg=>{
+   const target=ex$(seg.dataset.for);
+   seg.innerHTML=[...target.options].map(o=>'<button type="button" data-v="'+o.value+'">'+
+    (seg.dataset.for==='ex-hw'?o.text.split(' ·')[0]:o.text.replace(' · ',' '))+'</button>').join('');
+   seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    target.value=b.dataset.v;target.dispatchEvent(new Event('input',{bubbles:true}));}));});
+  const linkSlider=(slider,input,fmt,toSlider)=>{
+   const s=ex$(slider),i=ex$(input);if(!s||!i)return;
+   const paint=()=>{const lab=ex$('v-'+input.replace('ex-',''));if(lab)lab.textContent=fmt(+i.value);};
+   s.addEventListener('input',()=>{i.value=slider==='s-seq'?Math.pow(2,+s.value):s.value;
+    i.dispatchEvent(new Event('input',{bubbles:true}));paint();});
+   i.addEventListener('input',()=>{s.value=toSlider(+i.value);paint();});
+   s.value=toSlider(+i.value);paint();};
+  linkSlider('s-batch','ex-batch',v=>'= '+v+' seqs',v=>Math.min(256,v));
+  linkSlider('s-seq','ex-seq',v=>'= '+(v>=1024?(v/1024)+'K':v)+' tokens',v=>Math.round(Math.log2(Math.max(1024,v))));
+  linkSlider('s-link','ex-link',v=>'= '+v+' GB/s',v=>Math.min(900,Math.max(25,v)));
+  if(innerWidth<700){const cp=ex$('ex-ctlpanel');if(cp)cp.removeAttribute('open');} // desktop open, mobile one-tap
+  ['ex-model','ex-hw','ex-prec','ex-tp','ex-pp','ex-dp','ex-ep','ex-batch','ex-seq','ex-link','ex-extra']
+   .forEach(id=>ex$(id).addEventListener('input',explorer));
+  explorer();
+ })();
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={HW:HW,modules:modules,totals:totals,coreFlops:coreFlops,kvGeom:kvGeom,computeScenario:computeScenario,fmtB:fmtB,fmtGiB:fmtGiB};
+</script><script>
+/* Live data check v21: page renders instantly from embedded MODELS (verified fallback).
+   Background: fetch each public HuggingFace config.json (no API key), compare dims.
+   Hybrid entries carry derived fields (attnParams/kvValues/core/moeProj/expertIn) that a
+   raw dim change would silently corrupt, so a changed hybrid config is NEVER applied:
+   it is badged STALE and verified data stays until a human re-verifies. Only a plain
+   entry (all numbers derived from dims) may update in place. Gated/offline keep verified. */
+(function(){
+ const badge=document.getElementById('ex-live'), spotted=document.getElementById('ex-spotted');
+ if(!badge||typeof MODELS==='undefined')return;
+ const KEY='raj-models-live-v3', DAY=24*3600*1000, VERIFIED='2026-12-19';
+ const FIELDS={L:'num_hidden_layers',h:'hidden_size',heads:'num_attention_heads',
+  kv:'num_key_value_heads',inter:'intermediate_size',vocab:'vocab_size',hd:'head_dim',
+  moeInter:'moe_intermediate_size',denseLayers:'first_k_dense_replace',shared:'n_shared_experts'};
+ const MLA={kvLora:'kv_lora_rank',qLora:'q_lora_rank',qkNope:'qk_nope_head_dim',
+  qkRope:'qk_rope_head_dim',vDim:'v_head_dim'};
+ function isHybrid(m){return !!(m.attnParams||m.kvValues!=null||m.core||m.moeProj||m.expertIn);}
+ function repoOf(m){const x=/huggingface\.co\/([^/]+\/[^/]+)\//.exec(m.source||'');return x?x[1]:null;}
+ function fetchT(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  return fetch(url,{signal:c.signal,headers:{Accept:'application/json'}}).finally(()=>clearTimeout(t));}
+ function diffDims(m,dims){const changed=[];
+  for(const k in dims){if(k!=='_mla'&&dims[k]!=null&&m[k]!==dims[k])changed.push(k+': '+m[k]+' → '+dims[k]);}
+  if(dims._mla&&m.mla)for(const k in dims._mla){
+   if(dims._mla[k]!=null&&m.mla[k]!==dims._mla[k])changed.push('mla.'+k+': '+m.mla[k]+' → '+dims._mla[k]);}
+  return changed;}
+ function applyDims(m,dims){for(const k in dims){if(k!=='_mla'&&dims[k]!=null)m[k]=dims[k];}
+  if(dims._mla&&m.mla)for(const k in dims._mla)if(dims._mla[k]!=null)m.mla[k]=dims._mla[k];}
+ function dimsFrom(cfg){if(cfg.text_config)cfg=Object.assign({},cfg,cfg.text_config);const d={};
+  for(const k in FIELDS)if(typeof cfg[FIELDS[k]]==='number')d[k]=cfg[FIELDS[k]];
+  const ex=cfg.num_local_experts||cfg.n_routed_experts||cfg.num_experts; if(ex)d.experts=ex;
+  const tk=cfg.num_experts_per_tok||cfg.num_experts_per_token; if(tk)d.topk=tk;
+  const sh=cfg.n_shared_experts||cfg.num_shared_experts; if(sh!=null)d.shared=sh;
+  d._mla={};for(const k in MLA)if(typeof cfg[MLA[k]]==='number')d._mla[k]=cfg[MLA[k]];
+  return d;}
+ function showBadge(r,fromCache){
+  const when=fromCache?' (cached today)':' just now';
+  let msg='';
+  if(r.stale.length)msg='🟠 <strong>Config changed on HuggingFace — showing verified data, marked stale</strong>: '+
+   r.stale.map(c=>c.model+' ('+c.fields.join(', ')+')').join(' · ')+
+   '. Hybrid derived fields are not auto-updated; numbers stay at the '+VERIFIED+' verified config until re-verified by hand. ';
+  if(r.changed.length)msg+='🟢 <strong>Updated'+when+' from HuggingFace</strong> — '+
+   r.changed.map(c=>c.model+' '+c.fields.join(', ')).join(' · ')+'. ';
+  if(!r.stale.length&&!r.changed.length&&r.ok)msg='🟢 <strong>Live-checked'+when+' against HuggingFace</strong> — '+r.ok+'/'+MODELS.length+' configs unchanged. ';
+  if(r.ok||r.stale.length||r.changed.length)msg+=r.ok+'/'+MODELS.length+' configs checked live'+
+   (r.blocked?' · '+r.blocked+' gated/unreachable or params.json-only (Mistral 5), showing verified data from '+VERIFIED:'')+'.';
+  else msg='🟡 <strong>Showing verified data from '+VERIFIED+'</strong> — live HuggingFace check unavailable (offline or blocked). Numbers below are the last verified configs.';
+  badge.innerHTML=msg;}
+ function showSpotted(list){
+  if(!spotted||!list||!list.length)return;
+  spotted.innerHTML='<strong>New models spotted on HuggingFace trending</strong> (not in the breakdown until their config is verified by hand): '+
+   list.map(x=>'<a href="https://huggingface.co/'+x+'">'+x+'</a>').join(' · ');}
+ function applyResult(r,fromCache){
+  let any=false;
+  for(const id in r.dims){const m=MODELS.find(x=>x.id===id);
+   if(m&&!isHybrid(m)&&diffDims(m,r.dims[id]).length){applyDims(m,r.dims[id]);any=true;}}
+  if(any&&typeof explorer==='function')explorer();
+  showBadge(r,fromCache);showSpotted(r.trending);}
+ async function check(){
+  const r={ok:0,blocked:0,changed:[],stale:[],dims:{},trending:[]};
+  await Promise.all(MODELS.map(async m=>{
+   const repo=repoOf(m);if(!repo){r.blocked++;return;}
+   try{
+    const res=await fetchT('https://huggingface.co/'+repo+'/resolve/main/config.json',6000);
+    if(res.status===401||res.status===403){r.blocked++;return;}
+    if(!res.ok){r.blocked++;return;}
+    const cfg=await res.json(),dims=dimsFrom(cfg);
+    if(!dims.L||!dims.h){r.blocked++;return;}
+    r.ok++;r.dims[m.id]=dims;
+    const ch=diffDims(m,dims);
+    if(ch.length){if(isHybrid(m))r.stale.push({model:m.name,fields:ch});else r.changed.push({model:m.name,fields:ch});}
+   }catch(e){r.blocked++;}
+  }));
+  try{
+   const res=await fetchT('https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30&pipeline_tag=text-generation',6000);
+   if(res.ok){const known=new Set(MODELS.map(repoOf));
+    r.trending=(await res.json()).map(x=>x.id).filter(id=>id&&!known.has(id)).slice(0,5);}
+  }catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({ts:Date.now(),r:r}));}catch(e){}
+  applyResult(r,false);}
+ badge.textContent='Showing verified data from '+VERIFIED+' · checking HuggingFace in the background…';
+ let cached=null;
+ try{cached=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+ if(cached&&Date.now()-cached.ts<DAY){applyResult(cached.r,true);return;}
+ const run=()=>check().catch(()=>showBadge({ok:0,blocked:MODELS.length,changed:[],stale:[]},false));
+ if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});
+ else setTimeout(run,800);
+})();
+</script><script>
+/* Site behaviour v21: KV-stream canvas (pauses when hidden / reduced-motion),
+   article dialog, KV calculator, single-file hash router (data-router="hash"). */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function stream(c,parallaxEl){
+  if(!c)return;var x=c.getContext('2d'),W,H,ps=[],run=true,raf=0,mx=0,my=0,tx=0,ty=0,t0=0;
+  function size(){var d=Math.min(devicePixelRatio||1,1.6);W=c.clientWidth;H=c.clientHeight;
+   if(!W||!H)return;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+   var n=reduced?0:Math.min(320,Math.max(120,W*H/5600));ps=[];
+   for(var i=0;i<n;i++){var z=Math.random();ps.push({x:Math.random()*W,y:Math.random()*H,z:z,
+    v:(.25+z*1.15)*(Math.random()<.72?1:-.55),r:.8+z*2.6,am:Math.random()<.3,ph:Math.random()*6.28});}
+   if(reduced)draw(0);}
+  function draw(t){x.clearRect(0,0,W,H);
+   var cx=W*.78,cy=H*.4,g=x.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);
+   g.addColorStop(0,'rgba(34,211,238,.18)');g.addColorStop(.5,'rgba(167,139,250,.06)');g.addColorStop(1,'rgba(7,11,20,0)');
+   x.fillStyle=g;x.fillRect(0,0,W,H);
+   for(var i=0;i<ps.length;i++){var p=ps[i];
+    var px=p.x+mx*34*p.z,py=p.y+my*22*p.z;
+    x.beginPath();x.arc(px,py,p.r,0,6.283);
+    x.fillStyle=p.am?'rgba(245,168,11,'+(.25+p.z*.65)+')':'rgba(34,211,238,'+(.18+p.z*.7)+')';
+    x.shadowBlur=p.z>.72?14:0;x.shadowColor=p.am?'#f5a80b':'#22d3ee';x.fill();x.shadowBlur=0;}}
+  function tick(t){raf=0;if(!run||reduced||document.hidden)return;
+   var dt=Math.min(50,t-(t0||t));t0=t;mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+   if(parallaxEl)parallaxEl.style.transform='translate3d('+(-mx*10)+'px,'+(-my*7)+'px,0)';
+   for(var i=0;i<ps.length;i++){var p=ps[i];p.x+=p.v*dt*.06*(1+p.z);p.y+=Math.sin(t*.0007+p.ph)*.22;
+    if(p.x>W+8)p.x=-8;if(p.x<-8)p.x=W+8;}
+   draw(t);raf=requestAnimationFrame(tick);}
+  function start(){if(!raf&&run&&!reduced&&!document.hidden){t0=0;raf=requestAnimationFrame(tick);}}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else start();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){
+    run=en[0].isIntersecting;if(run)start();else if(raf){cancelAnimationFrame(raf);raf=0;}
+   }).observe(c);}
+  start();}
+ stream(document.getElementById('kvhome'),document.getElementById('scene-in'));
+ stream(document.getElementById('kvstream'),null);
+ /* explorer blocks gentle tilt */
+ var blocks=document.getElementById('ex-blocks');
+ if(blocks&&!reduced){blocks.addEventListener('pointermove',function(e){
+   var b=e.target.closest('.block');if(!b)return;var r=b.getBoundingClientRect();
+   var dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+   b.style.transform='rotateX('+(-dy*7)+'deg) rotateY('+(dx*7)+'deg) translateY(-4px)';});
+  blocks.addEventListener('pointerleave',function(){
+   blocks.querySelectorAll('.block').forEach(function(b){b.style.transform=''});});}
+ /* article dialog */
+ var dlg=document.getElementById('reader'),dlgBody=document.getElementById('dlgbody'),lastBtn=null;
+ if(dlg&&dlgBody){
+  document.querySelectorAll('[data-tpl]').forEach(function(b){b.addEventListener('click',function(){
+   var t=document.getElementById(b.dataset.tpl);if(!t)return;lastBtn=b;
+   dlgBody.innerHTML='';dlgBody.appendChild(t.content.cloneNode(true));
+   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+   dlg.scrollTop=0;});});
+  var close=document.getElementById('dlgclose');
+  if(close)close.addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('close',function(){if(lastBtn)lastBtn.focus();});}
+ /* KV calculator (v13 accuracy: payload only, GiB and GB both shown) */
+ var $=function(id){return document.getElementById(id);};
+ if($('kv-preset')){
+  var PRESETS={'8b':[32,8,128],'70b':[80,8,128],'405b':[126,8,128]};
+  function fmtBytes(bytes){var gib=bytes/1073741824,gb=bytes/1e9;
+   return (gib>=100?gib.toFixed(0):gib>=10?gib.toFixed(1):gib.toFixed(2))+' GiB ('+(gb>=100?gb.toFixed(0):gb.toFixed(1))+' GB)';}
+  function calc(){
+   var L=Math.max(1,+$('kv-layers').value||1),H=Math.max(1,+$('kv-heads').value||1),
+       D=Math.max(1,+$('kv-dim').value||1),prec=+$('kv-prec').value,
+       seq=+$('kv-seq').value,users=+$('kv-users').value;
+   var perToken=2*L*H*D*prec, perUser=perToken*seq, total=perUser*users;
+   $('kv-v-seq').textContent=(seq>=1024?(seq/1024)+'K':seq)+' tokens';
+   $('kv-v-users').textContent=users+' user'+(users>1?'s':'');
+   $('kv-out-total').textContent=fmtBytes(total);
+   $('kv-out-token').textContent=(perToken/1024).toFixed(0)+' KiB';
+   $('kv-out-user').textContent=fmtBytes(perUser);
+   $('kv-out-formula').textContent='2 × '+L+' layers × '+H+' KV heads × '+D+' head dim × '+prec+' B × '+seq.toLocaleString()+' tokens × '+users+' users';}
+  $('kv-preset').addEventListener('change',function(){
+   var p=PRESETS[this.value];if(!p)return;
+   $('kv-layers').value=p[0];$('kv-heads').value=p[1];$('kv-dim').value=p[2];calc();});
+  ['kv-layers','kv-heads','kv-dim'].forEach(function(id){$(id).addEventListener('input',function(){
+   $('kv-preset').value='custom';calc();});});
+  ['kv-prec','kv-seq','kv-users'].forEach(function(id){$(id).addEventListener('input',calc);});
+  calc();}
+ /* single-file hash router */
+ if(document.body.dataset.router==='hash'){
+  var home=document.getElementById('view-home'),ex=document.getElementById('view-explorer');
+  var links=document.querySelectorAll('nav a[data-view]');
+  function show(){
+   var hash=(location.hash||'#home').slice(1),toEx=(hash==='explorer');
+   home.hidden=toEx;ex.hidden=!toEx;
+   links.forEach(function(a){a.setAttribute('aria-current',a.dataset.view===(toEx?'explorer':'home')?'page':'false');});
+   document.title=toEx?'Model Breakdown Explorer — Raj Thakur':'Raj Thakur — ML Inference Engineer';
+   if(toEx||hash==='home'||hash==='top'||hash===''){window.scrollTo(0,0);
+    var c=document.getElementById(toEx?'kvstream':'kvhome');if(c)dispatchEvent(new Event('resize'));}
+   else{var t=document.getElementById(hash);if(t)t.scrollIntoView();}}
+  addEventListener('hashchange',show);show();}
+})();
+</script></body></html>
